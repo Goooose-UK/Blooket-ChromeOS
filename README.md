@@ -16,7 +16,7 @@ Runs in a browser without installing libraries or dependencies.
 To Run it open https://waterfowl-studio.github.io/Blooket-Bots-ChromeOS/ in your browser :D Thats it!
 
 Credits
-Thank you to Goooose-UK and Ducks-UK.
+Thank you to Goooose-UK and Ducks-UK and Rufus for Bata Testing >:)
 
 GitHub: https://github.com/WaterFowl-Studio/Blooket-Bots-ChromeOS
 YouTube: https://www.youtube.com/@Ducks_UK
