@@ -98,18 +98,10 @@
       <img id="jeff" src="assets/jeff.png" alt="Jeff">
     </section>
 
-    <!-- ==== Music Controls ==== -->
-    <section style="margin-top:28px;">
+    <!-- ==== Music Controls (single track, autoplay with button) ==== -->
+    <section>
       <h2>Background Music</h2>
-      <label for="track-select">Choose track</label>
-      <select id="track-select">
-        <option value="track1.mp3">Track 1</option>
-        <option value="track2.mp3">Track 2</option>
-        <option value="track3.mp3">Track 3</option>
-      </select>
-      <button id="music-toggle" style="margin-left:12px;padding:8px 12px;border-radius:6px;background:var(--accent);color:#fff;border:none;cursor:pointer;">
-        Toggle Music
-      </button>
+      <button id="music-toggle" type="button">Start music</button>
     </section>
   </main>
 
@@ -137,7 +129,6 @@
   </footer>
 </div>
 
-<!-- Background music element (default to track1) -->
 <audio id="bgMusic" src="assets/track1.mp3" loop autoplay muted></audio>
 
 <script>
@@ -169,10 +160,8 @@ const nameStarts = [
   "Dumb","AIDuck","Wifi","yrruF","DataBreach","ryFur","NotaBot","DigitalDog",
   "BetterThenU","Denis","DucksUK","Donut","OWO","ByeBye","AICat","Fox",
   "SuperHAX","GTA6‑NPC","SkillIssue","Rufus","Human","RickRoll","Github",
-  "Jermory","Chairly","HAHHA",
-  "BataTester","Mason","Jeff","Frankie","Kaden",
-  "RNiw","Hewwo","Tuesday","Goooose","Mike",
-  "Blub","MC","EZ","BOB","DrDonut","BuyA_Bot"
+  "Jermory","Chairly","HAHHA","BataTester","Mason","Jeff","Frankie","Kaden",
+  "RNiw","Hewwo","Tuesday","Goooose","Mike","Blub","MC","EZ","BOB","DrDonut","BuyA_Bot"
 ];
 
 /* ==== Helper to increment & persist ==== */
@@ -539,34 +528,27 @@ function animate(time){
 resetFruitGame();
 requestAnimationFrame(animate);
 
-/* ==== Music handling ==== */
+/* ==== Music handling (single track, button‑controlled) ==== */
 const music = document.getElementById('bgMusic');
-const trackSelect = document.getElementById('track-select');
 const toggleBtn = document.getElementById('music-toggle');
 
-// Change track when the user picks a different option
-trackSelect.addEventListener('change', () => {
-  music.src = `assets/${trackSelect.value}`;
-  // If music was already playing, restart with the new track
-  if (!music.paused) {
-    music.play();
-  }
-});
+function updateMusicButton() {
+  toggleBtn.textContent = music.paused ? 'Start music' : 'Pause music';
+}
 
-// Unmute after the first user interaction (click, touch, keypress)
-document.addEventListener('click', () => {
-  if (music.muted) music.muted = false;
-});
-
-toggleBtn.addEventListener('click', () => {
+toggleBtn.addEventListener('click', async () => {
   if (music.paused) {
-    music.play();
-    toggleBtn.textContent = 'Mute Music';
+    music.muted = false;               // unmute on first play
+    try { await music.play(); } catch(e) { console.error(e); }
   } else {
     music.pause();
-    toggleBtn.textContent = 'Play Music';
   }
+  updateMusicButton();
 });
+
+music.addEventListener('play', updateMusicButton);
+music.addEventListener('pause', updateMusicButton);
+updateMusicButton();
 </script>
 </body>
 </html>
