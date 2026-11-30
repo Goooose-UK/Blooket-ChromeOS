@@ -98,7 +98,7 @@
       <img id="jeff" src="assets/jeff.png" alt="Jeff">
     </section>
 
-    <!-- ==== Music Controls (single track, autoplay with button) ==== -->
+    <!-- ==== Music Controls (single track, button‑controlled) ==== -->
     <section>
       <h2>Background Music</h2>
       <button id="music-toggle" type="button">Start music</button>
@@ -538,7 +538,7 @@ function updateMusicButton() {
 
 toggleBtn.addEventListener('click', async () => {
   if (music.paused) {
-    music.muted = false;               // unmute on first play
+    music.muted = false;               // unmute on first user‑initiated play
     try { await music.play(); } catch(e) { console.error(e); }
   } else {
     music.pause();
@@ -546,9 +546,9 @@ toggleBtn.addEventListener('click', async () => {
   updateMusicButton();
 });
 
-music.addEventListener('play', updateMusicButton);
+music.addEventListener('play',  updateMusicButton);
 music.addEventListener('pause', updateMusicButton);
-updateMusicButton();
+updateMusicButton();   // initialise button label
 </script>
 </body>
 </html>
