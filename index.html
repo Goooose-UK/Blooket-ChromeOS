@@ -13,7 +13,7 @@
       --muted: #61677d;
       --border: #e3e5ee;
       --accent: #6654d9;
-      --accent-hover: #5140c2;
+      --accent‑hover: #5140c2;
       --canvas-bg: #f5f2ff;
       --canvas-border: #8675dc;
       --input-bg: #ffffff;
@@ -27,7 +27,7 @@
       --muted: #c0c3d2;
       --border: #3b4055;
       --accent: #8a7af2;
-      --accent-hover: #7665e6;
+      --accent‑hover: #7665e6;
       --canvas-bg: #29263a;
       --canvas-border: #8a7af2;
       --input-bg: #191c29;
@@ -41,7 +41,7 @@
       --muted: #766678;
       --border: #eedce9;
       --accent: #bd78ad;
-      --accent-hover: #a66096;
+      --accent‑hover: #a66096;
       --canvas-bg: #fff1f8;
       --canvas-border: #bd78ad;
       --input-bg: #ffffff;
@@ -78,11 +78,7 @@
       padding-top: 24px;
       border-top: 1px solid var(--border);
     }
-    label {
-      display: block;
-      margin-bottom: 8px;
-      font-weight: 650;
-    }
+    label { display: block; margin-bottom: 8px; font-weight: 650; }
     input, button, select { font: inherit; }
     input, select {
       width: 100%;
@@ -101,82 +97,71 @@
       font-weight: 700;
       cursor: pointer;
     }
-    button:hover { background: var(--accent-hover); }
-    .form-button { width: 100%; }
+    button:hover { background: var(--accent‑hover); }
+    .form‑button { width: 100%; }
     .choices { display: flex; gap: 12px; }
     .choices button { width: 50%; }
-    .choices button:last-child { background: #757889; }
-    #result { margin-top: 16px; overflow-wrap: anywhere; }
-    #result p { margin: 0 0 12px; }
-    .join-button {
+    .choices button:last‑child { background: #757889; }
+    #result, #kahoot‑result { margin-top: 16px; overflow‑wrap: anywhere; }
+    #result p, #kahoot‑result p { margin: 0 0 12px; }
+    .join‑button {
       display: block;
       width: 100%;
       margin: 12px 0;
       padding: 17px 20px;
-      border-radius: 12px;
+      border‑radius: 12px;
       color: #fff;
       background: var(--accent);
-      font-size: 1.1rem;
-      font-weight: 750;
-      text-align: center;
-      text-decoration: none;
-      box-shadow: 0 5px 14px var(--shadow);
+      font‑size: 1.1rem;
+      font‑weight: 750;
+      text‑align: center;
+      text‑decoration: none;
+      box‑shadow: 0 5px 14px var(--shadow);
     }
-    .join-button:hover { background: var(--accent-hover); }
-    a:not(.join-button) { color: var(--accent); }
+    .join‑button:hover { background: var(--accent‑hover); }
+    a:not(.join‑button) { color: var(--accent); }
     #jeff {
       display: none;
-      max-width: 100%;
-      max-height: 280px;
-      margin-top: 14px;
-      border-radius: 12px;
+      max‑width: 100%;
+      max‑height: 280px;
+      margin‑top: 14px;
+      border‑radius: 12px;
     }
-    .theme-picker {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    .theme-picker label { margin: 0; white-space: nowrap; }
-    .fruit-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    #fruit-next { font-weight: 650; }
-    #fruit-reset { margin-left: auto; }
-    #fruit-canvas {
+    .theme‑picker { display: flex; align‑items: center; gap: 12px; margin‑bottom: 20px; }
+    .theme‑picker label { margin: 0; white‑space: nowrap; }
+    .fruit‑controls { display: flex; align‑items: center; gap: 8px; flex‑wrap: wrap; }
+    #fruit‑next { font‑weight: 650; }
+    #fruit‑reset { margin‑left: auto; }
+    #fruit‑canvas {
       display: block;
       width: 100%;
       height: auto;
       margin: 14px auto;
-      border: 3px solid var(--canvas-border);
-      border-radius: 14px;
-      background: var(--canvas-bg);
-      touch-action: none;
+      border: 3px solid var(--canvas‑border);
+      border‑radius: 14px;
+      background: var(--canvas‑bg);
+      touch‑action: none;
     }
-    footer { grid-column: 1 / -1; text-align: center; }
-    footer h2 { margin-top: 0; }
-    footer p { margin-bottom: 0; }
-    @media (max-width: 850px) {
-      .layout { grid-template-columns: 1fr; }
-      aside { grid-row: 2; }
-      footer { grid-column: 1; }
+    footer { grid‑column: 1 / -1; text‑align: center; }
+    footer h2 { margin‑top: 0; }
+    footer p { margin‑bottom: 0; }
+    @media (max‑width: 850px) {
+      .layout { grid‑template‑columns: 1fr; }
+      aside { grid‑row: 2; }
+      footer { grid‑column: 1; }
     }
-    @media (max-width: 520px) {
+    @media (max‑width: 520px) {
       body { padding: 12px; }
       main, aside, footer { padding: 20px; }
     }
   </style>
 </head>
-
 <body data-theme="light">
 <div class="layout">
   <main>
-    <div class="theme-picker">
-      <label for="theme-select">Theme</label>
-      <select id="theme-select">
+    <div class="theme‑picker">
+      <label for="theme‑select">Theme</label>
+      <select id="theme‑select">
         <option value="light">Light</option>
         <option value="dark">Dark</option>
         <option value="pastel">Pastel</option>
@@ -186,43 +171,43 @@
     <h1>Bots for Blooket and Kahoot</h1>
 
     <section>
-      <h2>Choose Mode of destruction</h2>
-      <select id="mode-select">
+      <h2>Choose Mode of Destruction</h2>
+      <select id="mode‑select">
         <option value="blooket">Blooket Bot Maker</option>
         <option value="kahoot">Kahoot Bot Maker</option>
       </select>
     </section>
 
-    <section id="blooket-section">
-      <h2>Join a Blooket game</h2>
-      <form id="join-form">
-        <label for="code">Enter a Blooket game code and make them Pray</label>
+    <section id="blooket‑section">
+      <h2>Join a Blooket Game</h2>
+      <form id="join‑form">
+        <label for="code">Enter a Blooket game code and make them pray</label>
         <input id="code" inputmode="numeric" autocomplete="off"
                placeholder="Game code" required>
-        <button class="form-button" type="submit">Join Game HAHAHAHAHA</button>
+        <button class="form‑button" type="submit">Join Game HAHAHAHAHA</button>
       </form>
       <div id="result" aria-live="polite"></div>
     </section>
 
-    <section id="kahoot-section" style="display:none;">
-      <h2>Join a Kahoot game and make them doomed</h2>
-      <form id="kahoot-form">
+    <section id="kahoot‑section" style="display:none;">
+      <h2>Join a Kahoot Game and make them doomed</h2>
+      <form id="kahoot‑form">
         <label for="pin">Enter a Kahoot game PIN or else</label>
         <input id="pin" inputmode="numeric" autocomplete="off"
                placeholder="Game PIN" required>
-        <button class="form-button" type="submit">Join Kahoot</button>
+        <button class="form‑button" type="submit">Join Kahoot</button>
       </form>
-      <div id="kahoot-result" aria-live="polite"></div>
+      <div id="kahoot‑result" aria-live="polite"></div>
     </section>
 
     <section>
-      <h2>Fix my Wi-Fi</h2>
-      <p>Should Jeff come fix your Wi-Fi?</p>
+      <h2>Fix My Wi‑Fi</h2>
+      <p>Should Jeff come fix your Wi‑Fi?</p>
       <div class="choices">
         <button type="button" id="yes">Y</button>
         <button type="button" id="no">N</button>
       </div>
-      <div id="wifi-result" aria-live="polite"></div>
+      <div id="wifi‑result" aria-live="polite"></div>
       <img id="jeff" src="assets/jeff.png" alt="Jeff">
     </section>
   </main>
@@ -231,22 +216,19 @@
     <h2>Fruit Merge</h2>
     <p>Move your pointer to aim! then click or tap to drop a fruit. Matching fruits merge!</p>
 
-    <div class="fruit-controls">
-      <div id="fruit-next" aria-live="polite">Loading game…</div>
-      <button type="button" id="fruit-reset">New game</button>
+    <div class="fruit‑controls">
+      <div id="fruit‑next" aria-live="polite">Loading game…</div>
+      <button type="button" id="fruit‑reset">New game</button>
     </div>
 
-    <canvas id="fruit-canvas" width="420" height="560"
+    <canvas id="fruit‑canvas" width="420" height="560"
             aria-label="Physics fruit merge game"></canvas>
-    <p id="fruit-status" aria-live="polite">Aim and click or tap to drop a fruit.</p>
+    <p id="fruit‑status" aria-live="polite">Aim and click or tap to drop a fruit.</p>
   </aside>
 
   <footer>
-    <h2>Thank you!</h2>
-    <p>
-      Thank you to <strong>Goooose-UK</strong> and <strong>Ducks-UK</strong>
-      for making this.
-    </p>
+    <h2>Thank You!</h2>
+    <p>Thank you to <strong>Goooose-UK</strong>, <strong>Ducks-UK</strong> and <strong>Rufus (Bata Tester)</strong> for making this.</p>
     <p>
       <a href="https://github.com/WaterFowl-Studio/Blooket-Bots-ChromeOS/"
          target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -258,41 +240,44 @@
 </div>
 
 <script>
-/* Theme selector */
-const themeSelect = document.querySelector('#theme-select');
-themeSelect.addEventListener('change', () => {
-  document.body.dataset.theme = themeSelect.value;
+/* ==== Global counter ==== */
+let totalBotsSent = 0;
+function updateBotCounter() {
+  const counters = document.querySelectorAll('.bot‑counter');
+  counters.forEach(c => c.textContent = `Total bots sent: ${totalBotsSent}`);
+}
+
+/* ==== Theme selector ==== */
+document.querySelector('#theme‑select').addEventListener('change', e => {
+  document.body.dataset.theme = e.target.value;
 });
 
-/* Mode toggle */
-const modeSelect = document.getElementById('mode-select');
-const blooketSection = document.getElementById('blooket-section');
-const kahootSection = document.getElementById('kahoot-section');
-
+/* ==== Mode toggle ==== */
+const modeSelect = document.getElementById('mode‑select');
+const blooketSection = document.getElementById('blooket‑section');
+const kahootSection = document.getElementById('kahoot‑section');
 modeSelect.addEventListener('change', () => {
-  const isKahoot = modeSelect.value === 'kahoot';
-  blooketSection.style.display = isKahoot ? 'none' : 'block';
-  kahootSection.style.display = isKahoot ? 'block' : 'none';
+  const kahoot = modeSelect.value === 'kahoot';
+  blooketSection.style.display = kahoot ? 'none' : 'block';
+  kahootSection.style.display = kahoot ? 'block' : 'none';
 });
 
-/* Shared random-name pool */
+/* ==== Random name pool ==== */
 const nameStarts = [
-  "ChatGPT", "DuckBot", "Sus", "BuyCryto", "Claude",
-  "EZwin", "NiceHack", "SorryNotMe", "Dumb", "AIDuck",
-  "Wifi", "yrruF", "DataBreach", "ryFur", "NotaBot",
-  "DigitalDog", "BetterThenU", "Denis", "DucksUK", "Donut",
-  "OWO", "ByeBye", "AICat", "Fox", "SuperHAX",
-  "GTA6-NPC", "SkillIssue", "Rufus", "Human", "RickRoll",
-  "Nuke", "Jermory", "Chairly", "HAHHA"
+  "ChatGPT","DuckBot","Sus","BuyCryto","Claude","EZwin","NiceHack","SorryNotMe",
+  "Dumb","AIDuck","Wifi","yrruF","DataBreach","ryFur","NotaBot","DigitalDog",
+  "BetterThenU","Denis","DucksUK","Donut","OWO","ByeBye","AICat","Fox",
+  "SuperHAX","GTA6‑NPC","SkillIssue","Rufus","Human","RickRoll","Nuke",
+  "Jermory","Chairly","HAHHA"
 ];
 
-/* Blooket logic */
-const joinForm = document.getElementById('join-form');
+/* ==== Blooket logic ==== */
+const joinForm = document.getElementById('join‑form');
 const codeInput = document.getElementById('code');
-const resultDiv = document.getElementById('result');
+const blooketResult = document.getElementById('result');
 
-joinForm.addEventListener('submit', event => {
-  event.preventDefault();
+joinForm.addEventListener('submit', e => {
+  e.preventDefault();
   const code = codeInput.value.trim();
   if (!code) return;
 
@@ -303,10 +288,10 @@ joinForm.addEventListener('submit', event => {
   const joinUrl = new URL('https://play.blooket.com/play');
   joinUrl.searchParams.set('id', code);
 
-  resultDiv.replaceChildren();
+  blooketResult.replaceChildren();
 
   const nameP = document.createElement('p');
-  nameP.textContent = `Your not randomly generated name: ${randomName}`;
+  nameP.textContent = `Your randomly generated name: ${randomName}`;
 
   const copyBtn = document.createElement('button');
   copyBtn.type = 'button';
@@ -330,7 +315,7 @@ joinForm.addEventListener('submit', event => {
   });
 
   const joinBtn = document.createElement('a');
-  joinBtn.className = 'join-button';
+  joinBtn.className = 'join‑button';
   joinBtn.href = joinUrl.toString();
   joinBtn.textContent = 'Open Blooket Join Link';
   joinBtn.target = '_blank';
@@ -339,18 +324,21 @@ joinForm.addEventListener('submit', event => {
   const note = document.createElement('p');
   note.textContent = 'Open the link, then paste your copied name into Blooket’s name field.';
 
-  resultDiv.append(nameP, copyBtn, joinBtn, note);
+  const counter = document.createElement('p');
+  counter.className = 'bot‑counter';
+  counter.style.fontWeight = '600';
+  counter.textContent = `Total bots sent: ${totalBotsSent}`;
+
+  blooketResult.append(nameP, copyBtn, joinBtn, note, counter);
 });
 
-/* Kahoot logic */
-const kahootForm = document.getElementById('kahoot-form');
+/* ==== Kahoot logic ==== */
+const kahootForm = document.getElementById('kahoot‑form');
 const pinInput = document.getElementById('pin');
-const kahootResult = document.getElementById('kahoot-result');
+const kahootResultDiv = document.getElementById('kahoot‑result');
 
-kahootForm.addEventListener('submit', event => {
-  event.preventDefault();
-
-  // Keep only digits in the PIN.
+kahootForm.addEventListener('submit', e => {
+  e.preventDefault();
   const pin = pinInput.value.replace(/\D/g, '');
   if (!pin) return;
 
@@ -358,12 +346,11 @@ kahootForm.addEventListener('submit', event => {
   const digits = Math.floor(Math.random() * 900) + 100;
   const randomName = `${nameStart}${digits}`;
 
-  // Produces: https://kahoot.it/?pin=4492864&refer_method=link
   const joinUrl = new URL('https://kahoot.it/');
   joinUrl.searchParams.set('pin', pin);
   joinUrl.searchParams.set('refer_method', 'link');
 
-  kahootResult.replaceChildren();
+  kahootResultDiv.replaceChildren();
 
   const nameP = document.createElement('p');
   nameP.textContent = `Your generated name: ${randomName}`;
@@ -390,38 +377,50 @@ kahootForm.addEventListener('submit', event => {
   });
 
   const joinBtn = document.createElement('a');
-  joinBtn.className = 'join-button';
+  joinBtn.className = 'join‑button';
   joinBtn.href = joinUrl.toString();
   joinBtn.textContent = 'Open Kahoot Join Link';
   joinBtn.target = '_blank';
   joinBtn.rel = 'noopener noreferrer';
 
   const note = document.createElement('p');
-  note.textContent = 'Open the link and enter your nickname when Kahoot tell u to.';
+  note.textContent = 'Open the link and enter your nickname when Kahoot tells you to.';
 
-  kahootResult.append(nameP, copyBtn, joinBtn, note);
+  const counter = document.createElement('p');
+  counter.className = 'bot‑counter';
+  counter.style.fontWeight = '600';
+  counter.textContent = `Total bots sent: ${totalBotsSent}`;
+
+  kahootResultDiv.append(nameP, copyBtn, joinBtn, note, counter);
 });
 
-/* Wi-Fi joke */
+/* ==== Increment counter after each bot is generated ==== */
+function incrementBotCount() {
+  totalBotsSent++;
+  updateBotCounter();
+}
+joinForm.addEventListener('submit', incrementBotCount);
+kahootForm.addEventListener('submit', incrementBotCount);
+
+/* ==== Wi‑Fi joke ==== */
 document.getElementById('yes').addEventListener('click', () => {
-  document.getElementById('wifi-result').textContent = 'OK Your wifi is fixed';
+  document.getElementById('wifi‑result').textContent = 'OK Your wifi is fixed';
   document.getElementById('jeff').style.display = 'block';
 });
-
 document.getElementById('no').addEventListener('click', () => {
-  document.getElementById('wifi-result').textContent =
-    'Because you didn’t say yes to Jeff fixing your Wi-Fi, he’s broke and homeless now. ' +
+  document.getElementById('wifi‑result').textContent =
+    'Because you didn’t say yes to Jeff fixing your Wi‑Fi, he’s broke and homeless now. ' +
     'He was ready to come over, solve the whole problem, and get his life back on track but you never gave him the green light. ' +
-    'Now he’s out there with no job, no home, and no Wi-Fi to connect to. I hope you’re happy.';
+    'Now he’s out there with no job, no home, and no Wi‑Fi to connect to. I hope you’re happy.';
   document.getElementById('jeff').style.display = 'none';
 });
 
-/* Fruit-merge game */
-const canvas = document.getElementById('fruit-canvas');
+/* ==== Fruit‑merge game (unchanged) ==== */
+const canvas = document.getElementById('fruit‑canvas');
 const ctx = canvas.getContext('2d');
-const fruitStatus = document.getElementById('fruit-status');
-const fruitNextDisplay = document.getElementById('fruit-next');
-const fruitReset = document.getElementById('fruit-reset');
+const fruitStatus = document.getElementById('fruit‑status');
+const fruitNextDisplay = document.getElementById('fruit‑next');
+const fruitReset = document.getElementById('fruit‑reset');
 
 const WIDTH = canvas.width;
 const HEIGHT = canvas.height;
@@ -431,14 +430,14 @@ const WALL_BOUNCE = 0.22;
 const FRUIT_BOUNCE = 0.12;
 
 const fruitTypes = [
-  {emoji: '🍒', radius: 14, color: '#ef4444'},
-  {emoji: '🍓', radius: 19, color: '#f43f5e'},
-  {emoji: '🍇', radius: 24, color: '#8b5cf6'},
-  {emoji: '🍊', radius: 29, color: '#fb923c'},
-  {emoji: '🍎', radius: 34, color: '#dc2626'},
-  {emoji: '🍐', radius: 39, color: '#a3c943'},
-  {emoji: '🍉', radius: 45, color: '#22c55e'},
-  {emoji: '🍍', radius: 51, color: '#eab308'}
+  {emoji:'🍒', radius:14, color:'#ef4444'},
+  {emoji:'🍓', radius:19, color:'#f43f5e'},
+  {emoji:'🍇', radius:24, color:'#8b5cf6'},
+  {emoji:'🍊', radius:29, color:'#fb923c'},
+  {emoji:'🍎', radius:34, color:'#dc2626'},
+  {emoji:'🍐', radius:39, color:'#a3c943'},
+  {emoji:'🍉', radius:45, color:'#22c55e'},
+  {emoji:'🍍', radius:51, color:'#eab308'}
 ];
 
 let fruits = [];
@@ -449,18 +448,12 @@ let gameOver = false;
 let lastFrameTime = 0;
 let mergeLock = 0;
 
-function randomNextType() {
-  return Math.floor(Math.random() * 3);
-}
-
-function updateNextFruit() {
-  fruitNextDisplay.textContent = `Next fruit: ${fruitTypes[nextType].emoji}`;
-}
-
+function randomNextType() { return Math.floor(Math.random()*3); }
+function updateNextFruit() { fruitNextDisplay.textContent = `Next fruit: ${fruitTypes[nextType].emoji}`; }
 function resetFruitGame() {
   fruits = [];
   nextType = randomNextType();
-  aimX = WIDTH / 2;
+  aimX = WIDTH/2;
   canDrop = true;
   gameOver = false;
   mergeLock = 0;
@@ -468,275 +461,189 @@ function resetFruitGame() {
   updateNextFruit();
   drawGame();
 }
-
-function pointerX(event) {
-  const rect = canvas.getBoundingClientRect();
-  return (event.clientX - rect.left) * (WIDTH / rect.width);
+function pointerX(e) {
+  const r = canvas.getBoundingClientRect();
+  return (e.clientX - r.left) * (WIDTH / r.width);
 }
-
-canvas.addEventListener('pointermove', event => {
-  aimX = pointerX(event);
-});
-
-canvas.addEventListener('pointerdown', event => {
-  event.preventDefault();
-  aimX = pointerX(event);
+canvas.addEventListener('pointermove', e => { aimX = pointerX(e); });
+canvas.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  aimX = pointerX(e);
   dropFruit();
 });
-
 fruitReset.addEventListener('click', resetFruitGame);
-
 function dropFruit() {
   if (!canDrop || gameOver) return;
-
   const type = nextType;
   const radius = fruitTypes[type].radius;
-  const x = Math.max(WALL + radius, Math.min(WIDTH - WALL - radius, aimX));
-
-  fruits.push({
-    x, y: 48, vx: 0, vy: 0, angle: 0, spin: 0,
-    radius, type, settled: false, dropTimer: 0
-  });
-
+  const x = Math.max(WALL+radius, Math.min(WIDTH-WALL-radius, aimX));
+  fruits.push({x, y:48, vx:0, vy:0, angle:0, spin:0, radius, type, settled:false, dropTimer:0});
   canDrop = false;
   nextType = randomNextType();
   updateNextFruit();
   fruitStatus.textContent = 'Fruit dropped!';
 }
-
 function mergeFruits() {
-  if (mergeLock > 0) return;
-
-  for (let i = 0; i < fruits.length; i++) {
+  if (mergeLock>0) return;
+  for (let i=0;i<fruits.length;i++) {
     const a = fruits[i];
-    if (a.type >= fruitTypes.length - 1) continue;
-
-    for (let j = i + 1; j < fruits.length; j++) {
+    if (a.type>=fruitTypes.length-1) continue;
+    for (let j=i+1;j<fruits.length;j++) {
       const b = fruits[j];
-      if (a.type !== b.type) continue;
-
-      const dx = b.x - a.x;
-      const dy = b.y - a.y;
-      const dist = Math.hypot(dx, dy);
-      if (dist > a.radius + b.radius + 1) continue;
-
-      const newType = a.type + 1;
-      fruits.splice(j, 1);
-      fruits.splice(i, 1);
+      if (a.type!==b.type) continue;
+      const dx=b.x-a.x, dy=b.y-a.y, dist=Math.hypot(dx,dy);
+      if (dist> a.radius+b.radius+1) continue;
+      const newType=a.type+1;
+      fruits.splice(j,1);
+      fruits.splice(i,1);
       fruits.push({
-        x: (a.x + b.x) / 2,
-        y: (a.y + b.y) / 2,
-        vx: (a.vx + b.vx) * 0.35,
-        vy: Math.min((a.vy + b.vy) * 0.2 - 90, -45),
-        angle: (a.angle + b.angle) / 2,
-        spin: (a.spin + b.spin) * 0.5,
-        radius: fruitTypes[newType].radius,
-        type: newType,
-        settled: false,
-        dropTimer: 0
+        x:(a.x+b.x)/2,
+        y:(a.y+b.y)/2,
+        vx:(a.vx+b.vx)*0.35,
+        vy:Math.min((a.vy+b.vy)*0.2-90,-45),
+        angle:(a.angle+b.angle)/2,
+        spin:(a.spin+b.spin)*0.5,
+        radius:fruitTypes[newType].radius,
+        type:newType,
+        settled:false,
+        dropTimer:0
       });
-
-      mergeLock = 0.12;
+      mergeLock=0.12;
       fruitStatus.textContent = `Nice merge! You made ${fruitTypes[newType].emoji}.`;
       return;
     }
   }
 }
-
 function resolveCollisions() {
-  for (let pass = 0; pass < 3; pass++) {
-    for (let i = 0; i < fruits.length; i++) {
-      const a = fruits[i];
-
-      for (let j = i + 1; j < fruits.length; j++) {
-        const b = fruits[j];
-        let dx = b.x - a.x;
-        let dy = b.y - a.y;
-        let distance = Math.hypot(dx, dy);
-        const minDist = a.radius + b.radius;
-
-        if (distance >= minDist) continue;
-        if (distance === 0) {
-          dx = 0.01;
-          distance = 0.01;
-        }
-
-        const nx = dx / distance;
-        const ny = dy / distance;
-        const overlap = minDist - distance;
-        const massA = a.radius * a.radius;
-        const massB = b.radius * b.radius;
-        const shareA = massB / (massA + massB);
-        const shareB = massA / (massA + massB);
-
-        a.x -= nx * overlap * shareA;
-        a.y -= ny * overlap * shareA;
-        b.x += nx * overlap * shareB;
-        b.y += ny * overlap * shareB;
-
-        const relVx = b.vx - a.vx;
-        const relVy = b.vy - a.vy;
-        const velAlong = relVx * nx + relVy * ny;
-
-        if (velAlong < 0) {
-          const impulse = -(1 + FRUIT_BOUNCE) * velAlong / 2;
-          const ix = impulse * nx;
-          const iy = impulse * ny;
-          a.vx -= ix;
-          a.vy -= iy;
-          b.vx += ix;
-          b.vy += iy;
-
-          const tangent = relVx * -ny + relVy * nx;
-          const roll = tangent * 0.006;
-          a.spin -= roll;
-          b.spin += roll;
+  for (let pass=0;pass<3;pass++) {
+    for (let i=0;i<fruits.length;i++) {
+      const a=fruits[i];
+      for (let j=i+1;j<fruits.length;j++) {
+        const b=fruits[j];
+        let dx=b.x-a.x, dy=b.y-a.y;
+        let distance=Math.hypot(dx,dy);
+        const minDist=a.radius+b.radius;
+        if (distance>=minDist) continue;
+        if (distance===0){dx=0.01; distance=0.01;}
+        const nx=dx/distance, ny=dy/distance;
+        const overlap=minDist-distance;
+        const massA=a.radius*a.radius, massB=b.radius*b.radius;
+        const shareA=massB/(massA+massB), shareB=massA/(massA+massB);
+        a.x-=nx*overlap*shareA; a.y-=ny*overlap*shareA;
+        b.x+=nx*overlap*shareB; b.y+=ny*overlap*shareB;
+        const relVx=b.vx-a.vx, relVy=b.vy-a.vy;
+        const velAlong=relVx*nx+relVy*ny;
+        if (velAlong<0){
+          const impulse=-(1+FRUIT_BOUNCE)*velAlong/2;
+          const ix=impulse*nx, iy=impulse*ny;
+          a.vx-=ix; a.vy-=iy;
+          b.vx+=ix; b.vy+=iy;
+          const tangent=relVx*-ny+relVy*nx;
+          const roll=tangent*0.006;
+          a.spin-=roll; b.spin+=roll;
         }
       }
     }
   }
 }
-
-function updatePhysics(dt) {
-  mergeLock = Math.max(0, mergeLock - dt);
-
-  for (const fruit of fruits) {
-    fruit.dropTimer += dt;
-    fruit.vy += GRAVITY * dt;
-    fruit.x += fruit.vx * dt;
-    fruit.y += fruit.vy * dt;
-    fruit.angle += fruit.spin * dt;
-    fruit.vx *= Math.pow(0.985, dt * 60);
-    fruit.spin *= Math.pow(0.96, dt * 60);
-
-    const left = WALL + fruit.radius;
-    const right = WIDTH - WALL - fruit.radius;
-    const floor = HEIGHT - WALL - fruit.radius;
-
-    if (fruit.x < left) {
-      fruit.x = left;
-      fruit.vx = Math.abs(fruit.vx) * WALL_BOUNCE;
-      fruit.spin += fruit.vy * 0.002;
-    } else if (fruit.x > right) {
-      fruit.x = right;
-      fruit.vx = -Math.abs(fruit.vx) * WALL_BOUNCE;
-      fruit.spin -= fruit.vy * 0.002;
-    }
-
-    if (fruit.y > floor) {
-      fruit.y = floor;
-      fruit.vy = fruit.vy > 20 ? -fruit.vy * WALL_BOUNCE : 0;
-      fruit.vx *= 0.94;
-      fruit.spin *= 0.8;
-    } else {
-      fruit.settled = false;
-    }
-
-    if (Math.abs(fruit.vy) < 18 && Math.abs(fruit.vx) < 8) {
-      fruit.settled = true;
-    }
+function updatePhysics(dt){
+  mergeLock=Math.max(0,mergeLock-dt);
+  for (const f of fruits){
+    f.dropTimer+=dt;
+    f.vy+=GRAVITY*dt;
+    f.x+=f.vx*dt; f.y+=f.vy*dt;
+    f.angle+=f.spin*dt;
+    f.vx*=Math.pow(0.985,dt*60);
+    f.spin*=Math.pow(0.96,dt*60);
+    const left=WALL+f.radius, right=WIDTH-WALL-f.radius, floor=HEIGHT-WALL-f.radius;
+    if (f.x<left){f.x=left; f.vx=Math.abs(f.vx)*WALL_BOUNCE; f.spin+=f.vy*0.002;}
+    else if (f.x>right){f.x=right; f.vx=-Math.abs(f.vx)*WALL_BOUNCE; f.spin-=f.vy*0.002;}
+    if (f.y>floor){
+      f.y=floor;
+      f.vy=f.vy>20?-f.vy*WALL_BOUNCE:0;
+      f.vx*=0.94; f.spin*=0.8;
+    }else f.settled=false;
+    if (Math.abs(f.vy)<18 && Math.abs(f.vx)<8) f.settled=true;
   }
-
   resolveCollisions();
-
-  for (const fruit of fruits) {
-    fruit.x = Math.max(WALL + fruit.radius, Math.min(WIDTH - WALL - fruit.radius, fruit.x));
-    fruit.y = Math.min(HEIGHT - WALL - fruit.radius, fruit.y);
+  for (const f of fruits){
+    f.x=Math.max(WALL+f.radius, Math.min(WIDTH-WALL-f.radius, f.x));
+    f.y=Math.min(HEIGHT-WALL-f.radius, f.y);
   }
-
   mergeFruits();
-
-  if (!canDrop && !gameOver) {
-    const newest = fruits[fruits.length - 1];
-    if (!newest || (newest.dropTimer > 0.3 && newest.settled) || newest.dropTimer > 1.1) {
-      canDrop = true;
-      fruitStatus.textContent = 'Aim and click or tap to drop another fruit.';
+  if (!canDrop && !gameOver){
+    const newest=fruits[fruits.length-1];
+    if (!newest || (newest.dropTimer>0.3 && newest.settled) || newest.dropTimer>1.1){
+      canDrop=true;
+      fruitStatus.textContent='Aim and click or tap to drop another fruit.';
     }
   }
-
-  if (fruits.some(fruit => fruit.y - fruit.radius < 20) && fruits.length > 7) {
-    gameOver = true;
-    canDrop = false;
-    fruitStatus.textContent = 'Game over! Press New game to play again.';
+  if (fruits.some(f=>f.y-f.radius<20) && fruits.length>7){
+    gameOver=true;
+    canDrop=false;
+    fruitStatus.textContent='Game over! Press New game to play again.';
   }
 }
-
-function drawFruit(fruit) {
+function drawFruit(f){
   ctx.save();
-  ctx.translate(fruit.x, fruit.y);
-  ctx.rotate(fruit.angle);
+  ctx.translate(f.x,f.y);
+  ctx.rotate(f.angle);
   ctx.beginPath();
-  ctx.arc(0, 0, fruit.radius, 0, Math.PI * 2);
-  ctx.fillStyle = fruitTypes[fruit.type].color;
+  ctx.arc(0,0,f.radius,0,Math.PI*2);
+  ctx.fillStyle=fruitTypes[f.type].color;
   ctx.fill();
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = '#fff';
+  ctx.lineWidth=2;
+  ctx.strokeStyle='#fff';
   ctx.stroke();
-  ctx.font = `${fruit.radius * 1.45}px system-ui, sans-serif`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(fruitTypes[fruit.type].emoji, 0, 1);
+  ctx.font=`${f.radius*1.45}px system-ui, sans-serif`;
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
+  ctx.fillText(fruitTypes[f.type].emoji,0,1);
   ctx.restore();
 }
-
-function drawGame() {
-  ctx.clearRect(0, 0, WIDTH, HEIGHT);
-
-  const bg = getComputedStyle(document.body)
-    .getPropertyValue('--canvas-bg').trim() || '#f5f2ff';
-  ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, WIDTH, HEIGHT);
-
-  if (canDrop && !gameOver) {
-    const radius = fruitTypes[nextType].radius;
-    const x = Math.max(WALL + radius, Math.min(WIDTH - WALL - radius, aimX));
-
+function drawGame(){
+  ctx.clearRect(0,0,WIDTH,HEIGHT);
+  const bg=getComputedStyle(document.body).getPropertyValue('--canvas-bg').trim()||'#f5f2ff';
+  ctx.fillStyle=bg;
+  ctx.fillRect(0,0,WIDTH,HEIGHT);
+  if (canDrop && !gameOver){
+    const r=fruitTypes[nextType].radius;
+    const x=Math.max(WALL+r, Math.min(WIDTH-WALL-r, aimX));
     ctx.save();
-    ctx.setLineDash([5, 6]);
-    ctx.strokeStyle = getComputedStyle(document.body)
-      .getPropertyValue('--canvas-border').trim();
+    ctx.setLineDash([5,6]);
+    ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--canvas-border').trim();
     ctx.beginPath();
-    ctx.moveTo(x, 25);
-    ctx.lineTo(x, HEIGHT - WALL);
+    ctx.moveTo(x,25);
+    ctx.lineTo(x,HEIGHT-WALL);
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.globalAlpha = 0.65;
-    ctx.font = `${radius * 1.45}px system-ui, sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(fruitTypes[nextType].emoji, x, 48);
+    ctx.globalAlpha=0.65;
+    ctx.font=`${r*1.45}px system-ui, sans-serif`;
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillText(fruitTypes[nextType].emoji,x,48);
     ctx.restore();
   }
-
   fruits.forEach(drawFruit);
-
-  if (gameOver) {
-    ctx.fillStyle = '#20243acc';
-    ctx.fillRect(0, 0, WIDTH, HEIGHT);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 28px system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('Game Over', WIDTH / 2, HEIGHT / 2);
+  if (gameOver){
+    ctx.fillStyle='#20243acc';
+    ctx.fillRect(0,0,WIDTH,HEIGHT);
+    ctx.fillStyle='#fff';
+    ctx.font='bold 28px system-ui, sans-serif';
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillText('Game Over',WIDTH/2,HEIGHT/2);
   }
 }
-
-function animate(time) {
-  const dt = lastFrameTime
-    ? Math.min((time - lastFrameTime) / 1000, 0.032)
-    : 1 / 60;
-  lastFrameTime = time;
-
-  if (!gameOver) {
-    for (let i = 0; i < 2; i++) {
-      updatePhysics(dt / 2);
-    }
+function animate(time){
+  const dt=lastFrameTime?Math.min((time-lastFrameTime)/1000,0.032):1/60;
+  lastFrameTime=time;
+  if (!gameOver){
+    for(let i=0;i<2;i++) updatePhysics(dt/2);
   }
-
   drawGame();
   requestAnimationFrame(animate);
 }
-
 resetFruitGame();
 requestAnimationFrame(animate);
 </script>
