@@ -13,7 +13,7 @@
       --muted: #61677d;
       --border: #e3e5ee;
       --accent: #6654d9;
-      --accent‑hover: #5140c2;
+      --accent-hover: #5140c2;
       --canvas-bg: #f5f2ff;
       --canvas-border: #8675dc;
       --input-bg: #ffffff;
@@ -27,7 +27,7 @@
       --muted: #c0c3d2;
       --border: #3b4055;
       --accent: #8a7af2;
-      --accent‑hover: #7665e6;
+      --accent-hover: #7665e6;
       --canvas-bg: #29263a;
       --canvas-border: #8a7af2;
       --input-bg: #191c29;
@@ -41,7 +41,7 @@
       --muted: #766678;
       --border: #eedce9;
       --accent: #bd78ad;
-      --accent‑hover: #a66096;
+      --accent-hover: #a66096;
       --canvas-bg: #fff1f8;
       --canvas-border: #bd78ad;
       --input-bg: #ffffff;
@@ -97,71 +97,85 @@
       font-weight: 700;
       cursor: pointer;
     }
-    button:hover { background: var(--accent‑hover); }
-    .form‑button { width: 100%; }
+    button:hover { background: var(--accent-hover); }
+    .form-button { width: 100%; }
     .choices { display: flex; gap: 12px; }
     .choices button { width: 50%; }
-    .choices button:last‑child { background: #757889; }
-    #result, #kahoot‑result { margin-top: 16px; overflow‑wrap: anywhere; }
-    #result p, #kahoot‑result p { margin: 0 0 12px; }
-    .join‑button {
+    .choices button:last-child { background: #757889; }
+    #result, #kahoot-result { margin-top: 16px; overflow-wrap: anywhere; }
+    #result p, #kahoot-result p { margin: 0 0 12px; }
+    .join-button {
       display: block;
       width: 100%;
       margin: 12px 0;
       padding: 17px 20px;
-      border‑radius: 12px;
+      border-radius: 12px;
       color: #fff;
       background: var(--accent);
-      font‑size: 1.1rem;
-      font‑weight: 750;
-      text‑align: center;
-      text‑decoration: none;
-      box‑shadow: 0 5px 14px var(--shadow);
+      font-size: 1.1rem;
+      font-weight: 750;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 5px 14px var(--shadow);
     }
-    .join‑button:hover { background: var(--accent‑hover); }
-    a:not(.join‑button) { color: var(--accent); }
+    .join-button:hover { background: var(--accent-hover); }
+    a:not(.join-button) { color: var(--accent); }
     #jeff {
       display: none;
-      max‑width: 100%;
-      max‑height: 280px;
-      margin‑top: 14px;
-      border‑radius: 12px;
+      max-width: 100%;
+      max-height: 280px;
+      margin-top: 14px;
+      border-radius: 12px;
     }
-    .theme‑picker { display: flex; align‑items: center; gap: 12px; margin‑bottom: 20px; }
-    .theme‑picker label { margin: 0; white‑space: nowrap; }
-    .fruit‑controls { display: flex; align‑items: center; gap: 8px; flex‑wrap: wrap; }
-    #fruit‑next { font‑weight: 650; }
-    #fruit‑reset { margin‑left: auto; }
-    #fruit‑canvas {
+    .theme-picker { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .theme-picker label { margin: 0; white-space: nowrap; }
+    .fruit-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    #fruit-next { font-weight: 650; }
+    #fruit-reset { margin-left: auto; }
+    #fruit-canvas {
       display: block;
       width: 100%;
       height: auto;
       margin: 14px auto;
-      border: 3px solid var(--canvas‑border);
-      border‑radius: 14px;
-      background: var(--canvas‑bg);
-      touch‑action: none;
+      border: 3px solid var(--canvas-border);
+      border-radius: 14px;
+      background: var(--canvas-bg);
+      touch-action: none;
     }
-    footer { grid‑column: 1 / -1; text‑align: center; }
-    footer h2 { margin‑top: 0; }
-    footer p { margin‑bottom: 0; }
-    @media (max‑width: 850px) {
-      .layout { grid‑template‑columns: 1fr; }
-      aside { grid‑row: 2; }
-      footer { grid‑column: 1; }
+    footer { grid-column: 1 / -1; text-align: center; }
+    footer h2 { margin-top: 0; }
+    footer p { margin-bottom: 0; }
+    @media (max-width: 850px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { grid-row: 2; }
+      footer { grid-column: 1; }
     }
-    @media (max‑width: 520px) {
+    @media (max-width: 520px) {
       body { padding: 12px; }
       main, aside, footer { padding: 20px; }
+    }
+    /* Counter fixed in top‑right corner */
+    #global-counter {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      background: rgba(0,0,0,0.6);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      z-index: 1000;
     }
   </style>
 </head>
 <body data-theme="light">
+<div id="global-counter">Total bots sent: 0</div>
+
 <div class="layout">
   <main>
-    <div class="theme‑picker">
-      <label for="theme‑select">Theme</label>
-      <select id="theme‑select">
+    <div class="theme-picker">
+      <label for="theme-select">Theme</label>
+      <select id="theme-select">
         <option value="light">Light</option>
         <option value="dark">Dark</option>
         <option value="pastel">Pastel</option>
@@ -172,32 +186,32 @@
 
     <section>
       <h2>Choose Mode of Destruction</h2>
-      <select id="mode‑select">
+      <select id="mode-select">
         <option value="blooket">Blooket Bot Maker</option>
         <option value="kahoot">Kahoot Bot Maker</option>
       </select>
     </section>
 
-    <section id="blooket‑section">
+    <section id="blooket-section">
       <h2>Join a Blooket Game</h2>
-      <form id="join‑form">
+      <form id="join-form">
         <label for="code">Enter a Blooket game code and make them pray</label>
         <input id="code" inputmode="numeric" autocomplete="off"
                placeholder="Game code" required>
-        <button class="form‑button" type="submit">Join Game HAHAHAHAHA</button>
+        <button class="form-button" type="submit">Join Game HAHAHAHAHA</button>
       </form>
       <div id="result" aria-live="polite"></div>
     </section>
 
-    <section id="kahoot‑section" style="display:none;">
+    <section id="kahoot-section" style="display:none;">
       <h2>Join a Kahoot Game and make them doomed</h2>
-      <form id="kahoot‑form">
+      <form id="kahoot-form">
         <label for="pin">Enter a Kahoot game PIN or else</label>
         <input id="pin" inputmode="numeric" autocomplete="off"
                placeholder="Game PIN" required>
-        <button class="form‑button" type="submit">Join Kahoot</button>
+        <button class="form-button" type="submit">Join Kahoot</button>
       </form>
-      <div id="kahoot‑result" aria-live="polite"></div>
+      <div id="kahoot-result" aria-live="polite"></div>
     </section>
 
     <section>
@@ -207,7 +221,7 @@
         <button type="button" id="yes">Y</button>
         <button type="button" id="no">N</button>
       </div>
-      <div id="wifi‑result" aria-live="polite"></div>
+      <div id="wifi-result" aria-live="polite"></div>
       <img id="jeff" src="assets/jeff.png" alt="Jeff">
     </section>
   </main>
@@ -216,14 +230,14 @@
     <h2>Fruit Merge</h2>
     <p>Move your pointer to aim! then click or tap to drop a fruit. Matching fruits merge!</p>
 
-    <div class="fruit‑controls">
-      <div id="fruit‑next" aria-live="polite">Loading game…</div>
-      <button type="button" id="fruit‑reset">New game</button>
+    <div class="fruit-controls">
+      <div id="fruit-next" aria-live="polite">Loading game…</div>
+      <button type="button" id="fruit-reset">New game</button>
     </div>
 
-    <canvas id="fruit‑canvas" width="420" height="560"
+    <canvas id="fruit-canvas" width="420" height="560"
             aria-label="Physics fruit merge game"></canvas>
-    <p id="fruit‑status" aria-live="polite">Aim and click or tap to drop a fruit.</p>
+    <p id="fruit-status" aria-live="polite">Aim and click or tap to drop a fruit.</p>
   </aside>
 
   <footer>
@@ -240,41 +254,52 @@
 </div>
 
 <script>
-/* ==== Global counter ==== */
-let totalBotsSent = 0;
-function updateBotCounter() {
-  const counters = document.querySelectorAll('.bot‑counter');
-  counters.forEach(c => c.textContent = `Total bots sent: ${totalBotsSent}`);
+/* ==== Persistent total counter ==== */
+let totalBotsSent = Number(localStorage.getItem('totalBotsSent')) || 0;
+function refreshGlobalCounter() {
+  document.getElementById('global-counter').textContent = `Total bots sent: ${totalBotsSent}`;
 }
+refreshGlobalCounter();
 
 /* ==== Theme selector ==== */
-document.querySelector('#theme‑select').addEventListener('change', e => {
+document.getElementById('theme-select').addEventListener('change', e => {
   document.body.dataset.theme = e.target.value;
 });
 
 /* ==== Mode toggle ==== */
-const modeSelect = document.getElementById('mode‑select');
-const blooketSection = document.getElementById('blooket‑section');
-const kahootSection = document.getElementById('kahoot‑section');
+const modeSelect = document.getElementById('mode-select');
+const blooketSection = document.getElementById('blooket-section');
+const kahootSection = document.getElementById('kahoot-section');
 modeSelect.addEventListener('change', () => {
   const kahoot = modeSelect.value === 'kahoot';
   blooketSection.style.display = kahoot ? 'none' : 'block';
   kahootSection.style.display = kahoot ? 'block' : 'none';
 });
 
-/* ==== Random name pool ==== */
+/* ==== Name pool – original + 13 new names ==== */
 const nameStarts = [
   "ChatGPT","DuckBot","Sus","BuyCryto","Claude","EZwin","NiceHack","SorryNotMe",
   "Dumb","AIDuck","Wifi","yrruF","DataBreach","ryFur","NotaBot","DigitalDog",
   "BetterThenU","Denis","DucksUK","Donut","OWO","ByeBye","AICat","Fox",
   "SuperHAX","GTA6‑NPC","SkillIssue","Rufus","Human","RickRoll","Nuke",
-  "Jermory","Chairly","HAHHA"
+  "Jermory","Chairly","HAHHA",
+  /* 13 additional names */
+  "GlitchGuru","PixelPirate","ByteBandit","CodeCrusader","ZeroDayZ",
+  "PhantomPing","QuantumQuack","NeoNerd","ScriptSquire","HackHound",
+  "TurboTroll","ViralVagrant","EchoEgo"
 ];
 
+/* ==== Helper to increment & persist ==== */
+function incrementBotCount() {
+  totalBotsSent++;
+  localStorage.setItem('totalBotsSent', totalBotsSent);
+  refreshGlobalCounter();
+}
+
 /* ==== Blooket logic ==== */
-const joinForm = document.getElementById('join‑form');
+const joinForm = document.getElementById('join-form');
 const codeInput = document.getElementById('code');
-const blooketResult = document.getElementById('result');
+const bResult = document.getElementById('result');
 
 joinForm.addEventListener('submit', e => {
   e.preventDefault();
@@ -288,7 +313,7 @@ joinForm.addEventListener('submit', e => {
   const joinUrl = new URL('https://play.blooket.com/play');
   joinUrl.searchParams.set('id', code);
 
-  blooketResult.replaceChildren();
+  bResult.replaceChildren();
 
   const nameP = document.createElement('p');
   nameP.textContent = `Your randomly generated name: ${randomName}`;
@@ -315,7 +340,7 @@ joinForm.addEventListener('submit', e => {
   });
 
   const joinBtn = document.createElement('a');
-  joinBtn.className = 'join‑button';
+  joinBtn.className = 'join-button';
   joinBtn.href = joinUrl.toString();
   joinBtn.textContent = 'Open Blooket Join Link';
   joinBtn.target = '_blank';
@@ -324,18 +349,14 @@ joinForm.addEventListener('submit', e => {
   const note = document.createElement('p');
   note.textContent = 'Open the link, then paste your copied name into Blooket’s name field.';
 
-  const counter = document.createElement('p');
-  counter.className = 'bot‑counter';
-  counter.style.fontWeight = '600';
-  counter.textContent = `Total bots sent: ${totalBotsSent}`;
-
-  blooketResult.append(nameP, copyBtn, joinBtn, note, counter);
+  bResult.append(nameP, copyBtn, joinBtn, note);
+  incrementBotCount();
 });
 
 /* ==== Kahoot logic ==== */
-const kahootForm = document.getElementById('kahoot‑form');
+const kahootForm = document.getElementById('kahoot-form');
 const pinInput = document.getElementById('pin');
-const kahootResultDiv = document.getElementById('kahoot‑result');
+const kResult = document.getElementById('kahoot-result');
 
 kahootForm.addEventListener('submit', e => {
   e.preventDefault();
@@ -350,7 +371,7 @@ kahootForm.addEventListener('submit', e => {
   joinUrl.searchParams.set('pin', pin);
   joinUrl.searchParams.set('refer_method', 'link');
 
-  kahootResultDiv.replaceChildren();
+  kResult.replaceChildren();
 
   const nameP = document.createElement('p');
   nameP.textContent = `Your generated name: ${randomName}`;
@@ -377,7 +398,7 @@ kahootForm.addEventListener('submit', e => {
   });
 
   const joinBtn = document.createElement('a');
-  joinBtn.className = 'join‑button';
+  joinBtn.className = 'join-button';
   joinBtn.href = joinUrl.toString();
   joinBtn.textContent = 'Open Kahoot Join Link';
   joinBtn.target = '_blank';
@@ -386,29 +407,17 @@ kahootForm.addEventListener('submit', e => {
   const note = document.createElement('p');
   note.textContent = 'Open the link and enter your nickname when Kahoot tells you to.';
 
-  const counter = document.createElement('p');
-  counter.className = 'bot‑counter';
-  counter.style.fontWeight = '600';
-  counter.textContent = `Total bots sent: ${totalBotsSent}`;
-
-  kahootResultDiv.append(nameP, copyBtn, joinBtn, note, counter);
+  kResult.append(nameP, copyBtn, joinBtn, note);
+  incrementBotCount();
 });
-
-/* ==== Increment counter after each bot is generated ==== */
-function incrementBotCount() {
-  totalBotsSent++;
-  updateBotCounter();
-}
-joinForm.addEventListener('submit', incrementBotCount);
-kahootForm.addEventListener('submit', incrementBotCount);
 
 /* ==== Wi‑Fi joke ==== */
 document.getElementById('yes').addEventListener('click', () => {
-  document.getElementById('wifi‑result').textContent = 'OK Your wifi is fixed';
+  document.getElementById('wifi-result').textContent = 'OK Your wifi is fixed';
   document.getElementById('jeff').style.display = 'block';
 });
 document.getElementById('no').addEventListener('click', () => {
-  document.getElementById('wifi‑result').textContent =
+  document.getElementById('wifi-result').textContent =
     'Because you didn’t say yes to Jeff fixing your Wi‑Fi, he’s broke and homeless now. ' +
     'He was ready to come over, solve the whole problem, and get his life back on track but you never gave him the green light. ' +
     'Now he’s out there with no job, no home, and no Wi‑Fi to connect to. I hope you’re happy.';
@@ -416,11 +425,11 @@ document.getElementById('no').addEventListener('click', () => {
 });
 
 /* ==== Fruit‑merge game (unchanged) ==== */
-const canvas = document.getElementById('fruit‑canvas');
+const canvas = document.getElementById('fruit-canvas');
 const ctx = canvas.getContext('2d');
-const fruitStatus = document.getElementById('fruit‑status');
-const fruitNextDisplay = document.getElementById('fruit‑next');
-const fruitReset = document.getElementById('fruit‑reset');
+const fruitStatus = document.getElementById('fruit-status');
+const fruitNextDisplay = document.getElementById('fruit-next');
+const fruitReset = document.getElementById('fruit-reset');
 
 const WIDTH = canvas.width;
 const HEIGHT = canvas.height;
