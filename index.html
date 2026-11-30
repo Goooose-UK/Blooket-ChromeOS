@@ -5,167 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Blooket and Kahoot BOTS</title>
   <style>
-    :root {
-      color-scheme: light;
-      --page-bg: #eaf4ff;
-      --card-bg: #ffffff;
-      --text: #20243a;
-      --muted: #61677d;
-      --border: #e3e5ee;
-      --accent: #6654d9;
-      --accent-hover: #5140c2;
-      --canvas-bg: #f5f2ff;
-      --canvas-border: #8675dc;
-      --input-bg: #ffffff;
-      --shadow: #26345a22;
-    }
-    body[data-theme="dark"] {
-      color-scheme: dark;
-      --page-bg: #171923;
-      --card-bg: #232636;
-      --text: #f0f1fa;
-      --muted: #c0c3d2;
-      --border: #3b4055;
-      --accent: #8a7af2;
-      --accent-hover: #7665e6;
-      --canvas-bg: #29263a;
-      --canvas-border: #8a7af2;
-      --input-bg: #191c29;
-      --shadow: #00000055;
-    }
-    body[data-theme="pastel"] {
-      color-scheme: light;
-      --page-bg: #f8e9f0;
-      --card-bg: #fffafd;
-      --text: #34283a;
-      --muted: #766678;
-      --border: #eedce9;
-      --accent: #bd78ad;
-      --accent-hover: #a66096;
-      --canvas-bg: #fff1f8;
-      --canvas-border: #bd78ad;
-      --input-bg: #ffffff;
-      --shadow: #683e5922;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 24px;
-      color: var(--text);
-      background: var(--page-bg);
-      font: 16px/1.5 system-ui, sans-serif;
-      transition: background 180ms ease, color 180ms ease;
-    }
-    .layout {
-      width: min(1180px, 100%);
-      margin: auto;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 370px;
-      align-items: start;
-      gap: 24px;
-    }
-    main, aside, footer {
-      padding: 28px;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      background: var(--card-bg);
-      box-shadow: 0 12px 40px var(--shadow);
-    }
-    h1 { margin-top: 0; }
-    section + section {
-      margin-top: 28px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-    }
-    label { display: block; margin-bottom: 8px; font-weight: 650; }
-    input, button, select { font: inherit; }
-    input, select {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--text);
-      background: var(--input-bg);
-    }
-    button {
-      padding: 12px 14px;
-      border: 0;
-      border-radius: 10px;
-      color: #fff;
-      background: var(--accent);
-      font-weight: 700;
-      cursor: pointer;
-    }
-    button:hover { background: var(--accent-hover); }
-    .form-button { width: 100%; }
-    .choices { display: flex; gap: 12px; }
-    .choices button { width: 50%; }
-    .choices button:last-child { background: #757889; }
-    #result, #kahoot-result { margin-top: 16px; overflow-wrap: anywhere; }
-    #result p, #kahoot-result p { margin: 0 0 12px; }
-    .join-button {
-      display: block;
-      width: 100%;
-      margin: 12px 0;
-      padding: 17px 20px;
-      border-radius: 12px;
-      color: #fff;
-      background: var(--accent);
-      font-size: 1.1rem;
-      font-weight: 750;
-      text-align: center;
-      text-decoration: none;
-      box-shadow: 0 5px 14px var(--shadow);
-    }
-    .join-button:hover { background: var(--accent-hover); }
-    a:not(.join-button) { color: var(--accent); }
-    #jeff {
-      display: none;
-      max-width: 100%;
-      max-height: 280px;
-      margin-top: 14px;
-      border-radius: 12px;
-    }
-    .theme-picker { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
-    .theme-picker label { margin: 0; white-space: nowrap; }
-    .fruit-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    #fruit-next { font-weight: 650; }
-    #fruit-reset { margin-left: auto; }
-    #fruit-canvas {
-      display: block;
-      width: 100%;
-      height: auto;
-      margin: 14px auto;
-      border: 3px solid var(--canvas-border);
-      border-radius: 14px;
-      background: var(--canvas-bg);
-      touch-action: none;
-    }
-    footer { grid-column: 1 / -1; text-align: center; }
-    footer h2 { margin-top: 0; }
-    footer p { margin-bottom: 0; }
-    @media (max-width: 850px) {
-      .layout { grid-template-columns: 1fr; }
-      aside { grid-row: 2; }
-      footer { grid-column: 1; }
-    }
-    @media (max-width: 520px) {
-      body { padding: 12px; }
-      main, aside, footer { padding: 20px; }
-    }
-    /* Counter fixed in top‑right corner */
-    #global-counter {
-      position: fixed;
-      top: 12px;
-      right: 12px;
-      background: rgba(0,0,0,0.6);
-      color: #fff;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      z-index: 1000;
-    }
+    :root{color-scheme:light;--page-bg:#eaf4ff;--card-bg:#fff;--text:#20243a;--muted:#61677d;--border:#e3e5ee;--accent:#6654d9;--accent-hover:#5140c2;--canvas-bg:#f5f2ff;--canvas-border:#8675dc;--input-bg:#fff;--shadow:#26345a22}
+    body[data-theme="dark"]{color-scheme:dark;--page-bg:#171923;--card-bg:#232636;--text:#f0f1fa;--muted:#c0c3d2;--border:#3b4055;--accent:#8a7af2;--accent-hover:#7665e6;--canvas-bg:#29263a;--canvas-border:#8a7af2;--input-bg:#191c29;--shadow:#00000055}
+    body[data-theme="pastel"]{color-scheme:light;--page-bg:#f8e9f0;--card-bg:#fffafd;--text:#34283a;--muted:#766678;--border:#eedce9;--accent:#bd78ad;--accent-hover:#a66096;--canvas-bg:#fff1f8;--canvas-border:#bd78ad;--input-bg:#fff;--shadow:#683e5922}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;padding:24px;color:var(--text);background:var(--page-bg);font:16px/1.5 system-ui,sans-serif;transition:bg 180ms ease,color 180ms ease}
+    .layout{width:min(1180px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 370px;align-items:start;gap:24px}
+    main,aside,footer{padding:28px;border:1px solid var(--border);border-radius:20px;background:var(--card-bg);box-shadow:0 12px 40px var(--shadow)}
+    h1{margin-top:0}
+    section+section{margin-top:28px;padding-top:24px;border-top:1px solid var(--border)}
+    label{display:block;margin-bottom:8px;font-weight:650}
+    input,button,select{font:inherit}
+    input,select{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:10px;color:var(--text);background:var(--input-bg)}
+    button{padding:12px 14px;border:0;border-radius:10px;color:#fff;background:var(--accent);font-weight:700;cursor:pointer}
+    button:hover{background:var(--accent-hover)}
+    .form-button{width:100%}
+    .choices{display:flex;gap:12px}
+    .choices button{width:50%}
+    .choices button:last-child{background:#757889}
+    #result,#kahoot-result{margin-top:16px;overflow-wrap:anywhere}
+    #result p,#kahoot-result p{margin:0 0 12px}
+    .join-button{display:block;width:100%;margin:12px 0;padding:17px 20px;border-radius:12px;color:#fff;background:var(--accent);font-size:1.1rem;font-weight:750;text-align:center;text-decoration:none;box-shadow:0 5px 14px var(--shadow)}
+    .join-button:hover{background:var(--accent-hover)}
+    a:not(.join-button){color:var(--accent)}
+    #jeff{display:none;max-width:100%;max-height:280px;margin-top:14px;border-radius:12px}
+    .theme-picker{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+    .theme-picker label{margin:0;white-space:nowrap}
+    .fruit-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    #fruit-next{font-weight:650}
+    #fruit-reset{margin-left:auto}
+    #fruit-canvas{display:block;width:100%;height:auto;margin:14px auto;border:3px solid var(--canvas-border);border-radius:14px;background:var(--canvas-bg);touch-action:none}
+    footer{grid-column:1/-1;text-align:center}
+    footer h2{margin-top:0}
+    footer p{margin-bottom:0}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}aside{grid-row:2}footer{grid-column:1}}
+    @media(max-width:520px){body{padding:12px}main,aside,footer{padding:20px}}
+    #global-counter{position:fixed;top:12px;right:12px;background:rgba(0,0,0,0.6);color:#fff;padding:6px 10px;border-radius:8px;font-size:0.9rem;z-index:1000}
   </style>
 </head>
 <body data-theme="light">
@@ -196,8 +71,7 @@
       <h2>Join a Blooket Game</h2>
       <form id="join-form">
         <label for="code">Enter a Blooket game code and make them pray</label>
-        <input id="code" inputmode="numeric" autocomplete="off"
-               placeholder="Game code" required>
+        <input id="code" inputmode="numeric" autocomplete="off" placeholder="Game code" required>
         <button class="form-button" type="submit">Join Game HAHAHAHAHA</button>
       </form>
       <div id="result" aria-live="polite"></div>
@@ -207,8 +81,7 @@
       <h2>Join a Kahoot Game and make them doomed</h2>
       <form id="kahoot-form">
         <label for="pin">Enter a Kahoot game PIN or else</label>
-        <input id="pin" inputmode="numeric" autocomplete="off"
-               placeholder="Game PIN" required>
+        <input id="pin" inputmode="numeric" autocomplete="off" placeholder="Game PIN" required>
         <button class="form-button" type="submit">Join Kahoot</button>
       </form>
       <div id="kahoot-result" aria-live="polite"></div>
@@ -224,6 +97,20 @@
       <div id="wifi-result" aria-live="polite"></div>
       <img id="jeff" src="assets/jeff.png" alt="Jeff">
     </section>
+
+    <!-- ==== Music Controls ==== -->
+    <section style="margin-top:28px;">
+      <h2>Background Music</h2>
+      <label for="track-select">Choose track</label>
+      <select id="track-select">
+        <option value="track1.mp3">Track 1</option>
+        <option value="track2.mp3">Track 2</option>
+        <option value="track3.mp3">Track 3</option>
+      </select>
+      <button id="music-toggle" style="margin-left:12px;padding:8px 12px;border-radius:6px;background:var(--accent);color:#fff;border:none;cursor:pointer;">
+        Toggle Music
+      </button>
+    </section>
   </main>
 
   <aside>
@@ -235,8 +122,7 @@
       <button type="button" id="fruit-reset">New game</button>
     </div>
 
-    <canvas id="fruit-canvas" width="420" height="560"
-            aria-label="Physics fruit merge game"></canvas>
+    <canvas id="fruit-canvas" width="420" height="560" aria-label="Physics fruit merge game"></canvas>
     <p id="fruit-status" aria-live="polite">Aim and click or tap to drop a fruit.</p>
   </aside>
 
@@ -244,14 +130,15 @@
     <h2>Thank You!</h2>
     <p>Thank you to <strong>Goooose-UK</strong>, <strong>Ducks-UK</strong> and <strong>Rufus (Bata Tester)</strong> for making this.</p>
     <p>
-      <a href="https://github.com/WaterFowl-Studio/Blooket-Bots-ChromeOS/"
-         target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/WaterFowl-Studio/Blooket-Bots-ChromeOS/" target="_blank" rel="noopener noreferrer">GitHub</a>
       &nbsp;·&nbsp;
-      <a href="https://www.youtube.com/@Ducks_UK"
-         target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://www.youtube.com/@Ducks_UK" target="_blank" rel="noopener noreferrer">YouTube</a>
     </p>
   </footer>
 </div>
+
+<!-- Background music element (default to track1) -->
+<audio id="bgMusic" src="assets/track1.mp3" loop autoplay muted></audio>
 
 <script>
 /* ==== Persistent total counter ==== */
@@ -283,10 +170,9 @@ const nameStarts = [
   "BetterThenU","Denis","DucksUK","Donut","OWO","ByeBye","AICat","Fox",
   "SuperHAX","GTA6‑NPC","SkillIssue","Rufus","Human","RickRoll","Github",
   "Jermory","Chairly","HAHHA",
-  /* 13 additional names */
   "BataTester","Mason","Jeff","Frankie","Kaden",
   "RNiw","Hewwo","Tuesday","Goooose","Mike",
-  "Blub","MC","EZ" ,"BOB" ,"DrDonut" ,"BuyA_Bot"
+  "Blub","MC","EZ","BOB","DrDonut","BuyA_Bot"
 ];
 
 /* ==== Helper to increment & persist ==== */
@@ -419,7 +305,7 @@ document.getElementById('yes').addEventListener('click', () => {
 document.getElementById('no').addEventListener('click', () => {
   document.getElementById('wifi-result').textContent =
     'Because you didn’t say yes to Jeff fixing your Wi‑Fi, he’s broke and homeless now. ' +
-    'He was ready to come over, solve the whole problem, and get his life back on track but you never gave him the green light. ' +
+    'He was ready to come over, solve the whole problem, and get his life back on track but you never gave the green light. ' +
     'Now he’s out there with no job, no home, and no Wi‑Fi to connect to. I hope you’re happy.';
   document.getElementById('jeff').style.display = 'none';
 });
@@ -621,10 +507,7 @@ function drawGame(){
     ctx.save();
     ctx.setLineDash([5,6]);
     ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--canvas-border').trim();
-    ctx.beginPath();
-    ctx.moveTo(x,25);
-    ctx.lineTo(x,HEIGHT-WALL);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x,25); ctx.lineTo(x,HEIGHT-WALL); ctx.stroke();
     ctx.setLineDash([]);
     ctx.globalAlpha=0.65;
     ctx.font=`${r*1.45}px system-ui, sans-serif`;
@@ -655,6 +538,35 @@ function animate(time){
 }
 resetFruitGame();
 requestAnimationFrame(animate);
+
+/* ==== Music handling ==== */
+const music = document.getElementById('bgMusic');
+const trackSelect = document.getElementById('track-select');
+const toggleBtn = document.getElementById('music-toggle');
+
+// Change track when the user picks a different option
+trackSelect.addEventListener('change', () => {
+  music.src = `assets/${trackSelect.value}`;
+  // If music was already playing, restart with the new track
+  if (!music.paused) {
+    music.play();
+  }
+});
+
+// Unmute after the first user interaction (click, touch, keypress)
+document.addEventListener('click', () => {
+  if (music.muted) music.muted = false;
+});
+
+toggleBtn.addEventListener('click', () => {
+  if (music.paused) {
+    music.play();
+    toggleBtn.textContent = 'Mute Music';
+  } else {
+    music.pause();
+    toggleBtn.textContent = 'Play Music';
+  }
+});
 </script>
 </body>
 </html>
