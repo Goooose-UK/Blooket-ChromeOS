@@ -3,24 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Blooket &amp; Kahoot Bots</title>
+  <title>Blooket and Kahoot BOTS</title>
   <style>
     :root{color-scheme:light;--page-bg:#eaf4ff;--card-bg:#fff;--text:#20243a;--muted:#61677d;--border:#e3e5ee;--accent:#6654d9;--accent-hover:#5140c2;--canvas-bg:#f5f2ff;--canvas-border:#8675dc;--input-bg:#fff;--shadow:#26345a22}
     body[data-theme="dark"]{color-scheme:dark;--page-bg:#171923;--card-bg:#232636;--text:#f0f1fa;--muted:#c0c3d2;--border:#3b4055;--accent:#8a7af2;--accent-hover:#7665e6;--canvas-bg:#29263a;--canvas-border:#8a7af2;--input-bg:#191c29;--shadow:#00000055}
     body[data-theme="pastel"]{color-scheme:light;--page-bg:#f8e9f0;--card-bg:#fffafd;--text:#34283a;--muted:#766678;--border:#eedce9;--accent:#bd78ad;--accent-hover:#a66096;--canvas-bg:#fff1f8;--canvas-border:#bd78ad;--input-bg:#fff;--shadow:#683e5922}
     *{box-sizing:border-box}
     body{margin:0;min-height:100vh;padding:24px;color:var(--text);background:var(--page-bg);font:16px/1.5 system-ui,sans-serif;transition:bg 180ms ease,color 180ms ease}
-    .layout{width:min(1180px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:24px}
+    .layout{width:min(1180px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 370px;align-items:start;gap:24px}
     main,aside,footer{padding:28px;border:1px solid var(--border);border-radius:20px;background:var(--card-bg);box-shadow:0 12px 40px var(--shadow)}
     h1{margin-top:0}
-    .theme-picker{display:flex;align-items:center;gap:12px;margin-bottom:20px}
-    .theme-picker label{margin:0;white-space:nowrap}
-    #global-counter{position:fixed;top:12px;right:12px;background:rgba(0,0,0,.6);color:#fff;padding:6px 10px;border-radius:8px;font-size:.9rem;z-index:1000}
-    .map-wrapper{position:relative;margin-top:20px}
-    .map-wrapper img{width:100%;height:auto;display:block;border-radius:12px}
-    .map-wrapper .dot{
-      position:absolute;width:12px;height:12px;background:#800080;border-radius:50%;box-shadow:0 0 5px rgba(128,0,128,.7)
-    }
+    section+section{margin-top:28px;padding-top:24px;border-top:1px solid var(--border)}
+    label{display:block;margin-bottom:8px;font-weight:650}
+    input,button,select{font:inherit}
+    input,select{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:10px;color:var(--text);background:var(--input-bg)}
     button{padding:12px 14px;border:0;border-radius:10px;color:#fff;background:var(--accent);font-weight:700;cursor:pointer}
     button:hover{background:var(--accent-hover)}
     .form-button{width:100%}
@@ -33,6 +29,8 @@
     .join-button:hover{background:var(--accent-hover)}
     a:not(.join-button){color:var(--accent)}
     #jeff{display:none;max-width:100%;max-height:280px;margin-top:14px;border-radius:12px}
+    .theme-picker{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+    .theme-picker label{margin:0;white-space:nowrap}
     .fruit-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
     #fruit-next{font-weight:650}
     #fruit-reset{margin-left:auto}
@@ -40,8 +38,9 @@
     footer{grid-column:1/-1;text-align:center}
     footer h2{margin-top:0}
     footer p{margin-bottom:0}
-    @media(max-width:850px){.layout{grid-template-columns:1fr}aside{grid-row:2}}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}aside{grid-row:2}footer{grid-column:1}}
     @media(max-width:520px){body{padding:12px}main,aside,footer{padding:20px}}
+    #global-counter{position:fixed;top:12px;right:12px;background:rgba(0,0,0,0.6);color:#fff;padding:6px 10px;border-radius:8px;font-size:0.9rem;z-index:1000}
   </style>
 </head>
 <body data-theme="light">
@@ -96,21 +95,8 @@
         <button type="button" id="no">N</button>
       </div>
       <div id="wifi-result" aria-live="polite"></div>
-      <img id="jeff" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADhCAYAAABYV5SrAAAACXBIWXMAAAsTAAALEwEAmpwYAAABU0lEQVR4nO3RMQ0AAAgDsLz/0I5hAU6hCBQaEAgQIECAAAECBAgQIECAAAECBAgQIECAAAECBAgQIECAAAECBAgQIECAAAECBAgQIECAAAECBAgQIECAAAECBAgQIECAAAECBAgQIECAAAECBAgQIECAAAECBAgQIECAAAECBAgQIECAAAECBAgQIECAAAECBAgQIECAAAECBAgQIECAAAECBAgQIECAAAECBAgQIECAAAECBAgQIECAAAECBAgQIECAAAECBAgQIECAAAECBAgQIECAAAECBAgQIECAAAECBAgQIECAAAEC5Fc71SIAAhCt7BwAAAAASUVORK5CYII=" alt="Jeff">
+      <img id="jeff" src="assets/jeff.png" alt="Jeff">
     </section>
-
-    <!-- ====== MAP SECTION ====== -->
-    <section>
-      <h2>Server Region</h2>
-      <p>The purple dot shows where the Blooket server you are connected to is located.</p>
-      <div class="map-wrapper">
-        <!-- Inline SVG world map (no external files) -->
-        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2MDAiIHZpZXdCb3g9IjAgMCAxMjAwIDYwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48c3R5bGU+LmNvdW50cnl7ZmlsbDojZjJlY2NjOyBzdHJva2U6bm9uZTt9PC9zdHlsZT48L2RlZnM+PGc+PHJlY3QgY2xhc3M9ImNvdW50cnkiIHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjYwMCIgZmlsbD0iI2ZmZiIvPjx0ZXh0IHg9IjYwMCIgeT0iMzAwIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+V29ybGQgTWFwPC90ZXh0Pjwvc3ZnPg==" alt="World map">
-        <!-- Position the dot with percentages (adjust as needed) -->
-        <div class="dot" style="left:45%; top:30%;"></div>
-      </div>
-    </section>
-
   </main>
 
   <aside>
@@ -140,29 +126,36 @@
 <script>
 /* ==== Persistent total counter ==== */
 let totalBotsSent = Number(localStorage.getItem('totalBotsSent')) || 0;
-function refreshGlobalCounter(){
+function refreshGlobalCounter() {
   document.getElementById('global-counter').textContent = `Total bots sent: ${totalBotsSent}`;
 }
 refreshGlobalCounter();
 
 /* ==== Theme selector with persistence ==== */
 const themeSelect = document.getElementById('theme-select');
-const themeList = ['light','dark','pastel'];
+const availableThemes = ['light', 'dark', 'pastel'];
+const defaultTheme = 'light';
+
+// load saved theme (or fall back)
 const savedTheme = localStorage.getItem('selectedTheme');
-const startTheme = themeList.includes(savedTheme) ? savedTheme : 'light';
-document.body.dataset.theme = startTheme;
-themeSelect.value = startTheme;
-themeSelect.addEventListener('change',e=>{
-  document.body.dataset.theme = e.target.value;
-  localStorage.setItem('selectedTheme',e.target.value);
-});
+const initialTheme = availableThemes.includes(savedTheme) ? savedTheme : defaultTheme;
+document.body.dataset.theme = initialTheme;
+themeSelect.value = initialTheme;
+
+// apply a theme and store it
+function setTheme(theme) {
+  if (!availableThemes.includes(theme)) return;
+  document.body.dataset.theme = theme;
+  localStorage.setItem('selectedTheme', theme);
+}
+themeSelect.addEventListener('change', e => setTheme(e.target.value));
 
 /* ==== Mode toggle ==== */
 const modeSelect = document.getElementById('mode-select');
 const blooketSection = document.getElementById('blooket-section');
 const kahootSection = document.getElementById('kahoot-section');
-modeSelect.addEventListener('change',()=>{
-  const kahoot = modeSelect.value==='kahoot';
+modeSelect.addEventListener('change', () => {
+  const kahoot = modeSelect.value === 'kahoot';
   blooketSection.style.display = kahoot ? 'none' : 'block';
   kahootSection.style.display = kahoot ? 'block' : 'none';
 });
@@ -177,10 +170,10 @@ const nameStarts = [
   "RNiw","Hewwo","Tuesday","Goooose","Mike","Blub","MC","EZ","BOB","DrDonut","BuyA_Bot"
 ];
 
-/* ==== Counter helper ==== */
-function incrementBotCount(){
+/* ==== Helper to increment & persist ==== */
+function incrementBotCount() {
   totalBotsSent++;
-  localStorage.setItem('totalBotsSent',totalBotsSent);
+  localStorage.setItem('totalBotsSent', totalBotsSent);
   refreshGlobalCounter();
 }
 
@@ -189,26 +182,55 @@ const joinForm = document.getElementById('join-form');
 const codeInput = document.getElementById('code');
 const bResult = document.getElementById('result');
 
-joinForm.addEventListener('submit',e=>{
+joinForm.addEventListener('submit', e => {
   e.preventDefault();
   const code = codeInput.value.trim();
-  if(!code) return;
-  const nameStart = nameStarts[Math.floor(Math.random()*nameStarts.length)];
-  const digits = Math.floor(Math.random()*90)+10;
+  if (!code) return;
+
+  const nameStart = nameStarts[Math.floor(Math.random() * nameStarts.length)];
+  const digits = Math.floor(Math.random() * 90) + 10;
   const randomName = `${nameStart}${digits}`;
+
   const joinUrl = new URL('https://play.blooket.com/play');
-  joinUrl.searchParams.set('id',code);
+  joinUrl.searchParams.set('id', code);
+
   bResult.replaceChildren();
 
-  const p = document.createElement('p'); p.textContent = `Your randomly generated name: ${randomName}`;
-  const copy = document.createElement('button'); copy.type='button'; copy.textContent='Copy name';
-  copy.addEventListener('click',async()=>{
-    try{ await navigator.clipboard.writeText(randomName); copy.textContent='Copied!'; }
-    catch{ copy.textContent='Copy failed'; }
+  const nameP = document.createElement('p');
+  nameP.textContent = `Your randomly generated name: ${randomName}`;
+
+  const copyBtn = document.createElement('button');
+  copyBtn.type = 'button';
+  copyBtn.textContent = 'Copy name';
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(randomName);
+      copyBtn.textContent = 'Copied!';
+    } catch {
+      const tmp = document.createElement('input');
+      tmp.value = randomName;
+      tmp.setAttribute('readonly', '');
+      tmp.style.position = 'fixed';
+      tmp.style.left = '-9999px';
+      document.body.appendChild(tmp);
+      tmp.select();
+      const ok = document.execCommand('copy');
+      tmp.remove();
+      copyBtn.textContent = ok ? 'Copied!' : 'Select & copy manually';
+    }
   });
-  const a = document.createElement('a'); a.className='join-button'; a.href=joinUrl; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent='Open Blooket Join Link';
-  const note = document.createElement('p'); note.textContent='Open the link, then paste your copied name into Blooket’s name field.';
-  bResult.append(p,copy,a,note);
+
+  const joinBtn = document.createElement('a');
+  joinBtn.className = 'join-button';
+  joinBtn.href = joinUrl.toString();
+  joinBtn.textContent = 'Open Blooket Join Link';
+  joinBtn.target = '_blank';
+  joinBtn.rel = 'noopener noreferrer';
+
+  const note = document.createElement('p');
+  note.textContent = 'Open the link, then paste your copied name into Blooket’s name field.';
+
+  bResult.append(nameP, copyBtn, joinBtn, note);
   incrementBotCount();
 });
 
@@ -217,39 +239,70 @@ const kahootForm = document.getElementById('kahoot-form');
 const pinInput = document.getElementById('pin');
 const kResult = document.getElementById('kahoot-result');
 
-kahootForm.addEventListener('submit',e=>{
+kahootForm.addEventListener('submit', e => {
   e.preventDefault();
-  const pin = pinInput.value.replace(/\D/g,'');
-  if(!pin) return;
-  const nameStart = nameStarts[Math.floor(Math.random()*nameStarts.length)];
-  const digits = Math.floor(Math.random()*900)+100;
+  const pin = pinInput.value.replace(/\D/g, '');
+  if (!pin) return;
+
+  const nameStart = nameStarts[Math.floor(Math.random() * nameStarts.length)];
+  const digits = Math.floor(Math.random() * 900) + 100;
   const randomName = `${nameStart}${digits}`;
+
   const joinUrl = new URL('https://kahoot.it/');
-  joinUrl.searchParams.set('pin',pin);
-  joinUrl.searchParams.set('refer_method','link');
+  joinUrl.searchParams.set('pin', pin);
+  joinUrl.searchParams.set('refer_method', 'link');
+
   kResult.replaceChildren();
 
-  const p = document.createElement('p'); p.textContent = `Your generated name: ${randomName}`;
-  const copy = document.createElement('button'); copy.type='button'; copy.textContent='Copy name';
-  copy.addEventListener('click',async()=>{
-    try{ await navigator.clipboard.writeText(randomName); copy.textContent='Copied!'; }
-    catch{ copy.textContent='Copy failed'; }
+  const nameP = document.createElement('p');
+  nameP.textContent = `Your generated name: ${randomName}`;
+
+  const copyBtn = document.createElement('button');
+  copyBtn.type = 'button';
+  copyBtn.textContent = 'Copy name';
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(randomName);
+      copyBtn.textContent = 'Copied!';
+    } catch {
+      const tmp = document.createElement('input');
+      tmp.value = randomName;
+      tmp.setAttribute('readonly', '');
+      tmp.style.position = 'fixed';
+      tmp.style.left = '-9999px';
+      document.body.appendChild(tmp);
+      tmp.select();
+      const ok = document.execCommand('copy');
+      tmp.remove();
+      copyBtn.textContent = ok ? 'Copied!' : 'Select & copy manually';
+    }
   });
-  const a = document.createElement('a'); a.className='join-button'; a.href=joinUrl; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent='Open Kahoot Join Link';
-  const note = document.createElement('p'); note.textContent='Open the link and enter your nickname when Kahoot tells you to.';
-  kResult.append(p,copy,a,note);
+
+  const joinBtn = document.createElement('a');
+  joinBtn.className = 'join-button';
+  joinBtn.href = joinUrl.toString();
+  joinBtn.textContent = 'Open Kahoot Join Link';
+  joinBtn.target = '_blank';
+  joinBtn.rel = 'noopener noreferrer';
+
+  const note = document.createElement('p');
+  note.textContent = 'Open the link and enter your nickname when Kahoot tells you to.';
+
+  kResult.append(nameP, copyBtn, joinBtn, note);
   incrementBotCount();
 });
 
 /* ==== Wi‑Fi joke ==== */
-document.getElementById('yes').addEventListener('click',()=>{
-  document.getElementById('wifi-result').textContent='OK Your wifi is fixed';
-  document.getElementById('jeff').style.display='block';
+document.getElementById('yes').addEventListener('click', () => {
+  document.getElementById('wifi-result').textContent = 'OK Your wifi is fixed';
+  document.getElementById('jeff').style.display = 'block';
 });
-document.getElementById('no').addEventListener('click',()=>{
-  document.getElementById('wifi-result').textContent=
-    'Because you didn’t say yes to Jeff fixing your Wi‑Fi, he’s broke and homeless now. He was ready to come over, solve the whole problem, and get his life back on track but you never gave the green light. Now he’s out there with no job, no home, and no Wi‑Fi to connect to. I hope you’re happy.';
-  document.getElementById('jeff').style.display='none';
+document.getElementById('no').addEventListener('click', () => {
+  document.getElementById('wifi-result').textContent =
+    'Because you didn’t say yes to Jeff fixing your Wi‑Fi, he’s broke and homeless now. ' +
+    'He was ready to come over, solve the whole problem, and get his life back on track but you never gave the green light. ' +
+    'Now he’s out there with no job, no home, and no Wi‑Fi to connect to. I hope you’re happy.';
+  document.getElementById('jeff').style.display = 'none';
 });
 
 /* ==== Fruit‑merge game (unchanged) ==== */
@@ -259,7 +312,12 @@ const fruitStatus = document.getElementById('fruit-status');
 const fruitNextDisplay = document.getElementById('fruit-next');
 const fruitReset = document.getElementById('fruit-reset');
 
-const WIDTH = canvas.width, HEIGHT = canvas.height, WALL = 12, GRAVITY = 1000, WALL_BOUNCE = .22, FRUIT_BOUNCE = .12;
+const WIDTH = canvas.width;
+const HEIGHT = canvas.height;
+const WALL = 12;
+const GRAVITY = 1000;
+const WALL_BOUNCE = 0.22;
+const FRUIT_BOUNCE = 0.12;
 
 const fruitTypes = [
   {emoji:'🍒', radius:14, color:'#ef4444'},
@@ -272,66 +330,91 @@ const fruitTypes = [
   {emoji:'🍍', radius:51, color:'#eab308'}
 ];
 
-let fruits = [], nextType = 0, aimX = WIDTH/2, canDrop = true, gameOver = false, lastFrameTime = 0, mergeLock = 0;
+let fruits = [];
+let nextType = 0;
+let aimX = WIDTH / 2;
+let canDrop = true;
+let gameOver = false;
+let lastFrameTime = 0;
+let mergeLock = 0;
 
-function randomNextType(){ return Math.floor(Math.random()*3); }
-function updateNextFruit(){ fruitNextDisplay.textContent = `Next fruit: ${fruitTypes[nextType].emoji}`; }
-function resetFruitGame(){
-  fruits=[]; nextType=randomNextType(); aimX=WIDTH/2; canDrop=true; gameOver=false; mergeLock=0;
-  fruitStatus.textContent='Aim and click or tap to drop a fruit.'; updateNextFruit(); drawGame();
+function randomNextType() { return Math.floor(Math.random()*3); }
+function updateNextFruit() { fruitNextDisplay.textContent = `Next fruit: ${fruitTypes[nextType].emoji}`; }
+function resetFruitGame() {
+  fruits = [];
+  nextType = randomNextType();
+  aimX = WIDTH/2;
+  canDrop = true;
+  gameOver = false;
+  mergeLock = 0;
+  fruitStatus.textContent = 'Aim and click or tap to drop a fruit.';
+  updateNextFruit();
+  drawGame();
 }
-function pointerX(e){
+function pointerX(e) {
   const r = canvas.getBoundingClientRect();
   return (e.clientX - r.left) * (WIDTH / r.width);
 }
-canvas.addEventListener('pointermove',e=>{ aimX = pointerX(e); });
-canvas.addEventListener('pointerdown',e=>{ e.preventDefault(); aimX = pointerX(e); dropFruit(); });
-fruitReset.addEventListener('click',resetFruitGame);
-function dropFruit(){
-  if(!canDrop||gameOver) return;
-  const type = nextType, radius = fruitTypes[type].radius;
+canvas.addEventListener('pointermove', e => { aimX = pointerX(e); });
+canvas.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  aimX = pointerX(e);
+  dropFruit();
+});
+fruitReset.addEventListener('click', resetFruitGame);
+function dropFruit() {
+  if (!canDrop || gameOver) return;
+  const type = nextType;
+  const radius = fruitTypes[type].radius;
   const x = Math.max(WALL+radius, Math.min(WIDTH-WALL-radius, aimX));
   fruits.push({x, y:48, vx:0, vy:0, angle:0, spin:0, radius, type, settled:false, dropTimer:0});
   canDrop = false;
   nextType = randomNextType();
   updateNextFruit();
-  fruitStatus.textContent='Fruit dropped!';
+  fruitStatus.textContent = 'Fruit dropped!';
 }
-function mergeFruits(){
-  if(mergeLock>0) return;
-  for(let i=0;i<fruits.length;i++){
+function mergeFruits() {
+  if (mergeLock>0) return;
+  for (let i=0;i<fruits.length;i++) {
     const a = fruits[i];
-    if(a.type>=fruitTypes.length-1) continue;
-    for(let j=i+1;j<fruits.length;j++){
+    if (a.type>=fruitTypes.length-1) continue;
+    for (let j=i+1;j<fruits.length;j++) {
       const b = fruits[j];
-      if(a.type!==b.type) continue;
+      if (a.type!==b.type) continue;
       const dx=b.x-a.x, dy=b.y-a.y, dist=Math.hypot(dx,dy);
-      if(dist> a.radius+b.radius+1) continue;
-      const newType = a.type+1;
-      fruits.splice(j,1); fruits.splice(i,1);
+      if (dist> a.radius+b.radius+1) continue;
+      const newType=a.type+1;
+      fruits.splice(j,1);
+      fruits.splice(i,1);
       fruits.push({
-        x:(a.x+b.x)/2, y:(a.y+b.y)/2,
-        vx:(a.vx+b.vx)*.35, vy:Math.min((a.vy+b.vy)*.2-90,-45),
-        angle:(a.angle+b.angle)/2, spin:(a.spin+b.spin)*.5,
-        radius:fruitTypes[newType].radius, type:newType, settled:false, dropTimer:0
+        x:(a.x+b.x)/2,
+        y:(a.y+b.y)/2,
+        vx:(a.vx+b.vx)*0.35,
+        vy:Math.min((a.vy+b.vy)*0.2-90,-45),
+        angle:(a.angle+b.angle)/2,
+        spin:(a.spin+b.spin)*0.5,
+        radius:fruitTypes[newType].radius,
+        type:newType,
+        settled:false,
+        dropTimer:0
       });
-      mergeLock = .12;
+      mergeLock=0.12;
       fruitStatus.textContent = `Nice merge! You made ${fruitTypes[newType].emoji}.`;
       return;
     }
   }
 }
-function resolveCollisions(){
-  for(let pass=0;pass<3;pass++){
-    for(let i=0;i<fruits.length;i++){
-      const a = fruits[i];
-      for(let j=i+1;j<fruits.length;j++){
-        const b = fruits[j];
+function resolveCollisions() {
+  for (let pass=0;pass<3;pass++) {
+    for (let i=0;i<fruits.length;i++) {
+      const a=fruits[i];
+      for (let j=i+1;j<fruits.length;j++) {
+        const b=fruits[j];
         let dx=b.x-a.x, dy=b.y-a.y;
         let distance=Math.hypot(dx,dy);
         const minDist=a.radius+b.radius;
-        if(distance>=minDist) continue;
-        if(distance===0){dx=0.01; distance=0.01;}
+        if (distance>=minDist) continue;
+        if (distance===0){dx=0.01; distance=0.01;}
         const nx=dx/distance, ny=dy/distance;
         const overlap=minDist-distance;
         const massA=a.radius*a.radius, massB=b.radius*b.radius;
@@ -340,10 +423,11 @@ function resolveCollisions(){
         b.x+=nx*overlap*shareB; b.y+=ny*overlap*shareB;
         const relVx=b.vx-a.vx, relVy=b.vy-a.vy;
         const velAlong=relVx*nx+relVy*ny;
-        if(velAlong<0){
+        if (velAlong<0){
           const impulse=-(1+FRUIT_BOUNCE)*velAlong/2;
           const ix=impulse*nx, iy=impulse*ny;
-          a.vx-=ix; a.vy-=iy; b.vx+=ix; b.vy+=iy;
+          a.vx-=ix; a.vy-=iy;
+          b.vx+=ix; b.vy+=iy;
           const tangent=relVx*-ny+relVy*nx;
           const roll=tangent*0.006;
           a.spin-=roll; b.spin+=roll;
@@ -354,38 +438,39 @@ function resolveCollisions(){
 }
 function updatePhysics(dt){
   mergeLock=Math.max(0,mergeLock-dt);
-  for(const f of fruits){
+  for (const f of fruits){
     f.dropTimer+=dt;
     f.vy+=GRAVITY*dt;
     f.x+=f.vx*dt; f.y+=f.vy*dt;
     f.angle+=f.spin*dt;
-    f.vx*=Math.pow(.985,dt*60);
-    f.spin*=Math.pow(.96,dt*60);
+    f.vx*=Math.pow(0.985,dt*60);
+    f.spin*=Math.pow(0.96,dt*60);
     const left=WALL+f.radius, right=WIDTH-WALL-f.radius, floor=HEIGHT-WALL-f.radius;
-    if(f.x<left){f.x=left; f.vx=Math.abs(f.vx)*WALL_BOUNCE; f.spin+=f.vy*0.002;}
-    else if(f.x>right){f.x=right; f.vx=-Math.abs(f.vx)*WALL_BOUNCE; f.spin-=f.vy*0.002;}
-    if(f.y>floor){
+    if (f.x<left){f.x=left; f.vx=Math.abs(f.vx)*WALL_BOUNCE; f.spin+=f.vy*0.002;}
+    else if (f.x>right){f.x=right; f.vx=-Math.abs(f.vx)*WALL_BOUNCE; f.spin-=f.vy*0.002;}
+    if (f.y>floor){
       f.y=floor;
       f.vy=f.vy>20?-f.vy*WALL_BOUNCE:0;
-      f.vx*=.94; f.spin*=.8;
+      f.vx*=0.94; f.spin*=0.8;
     }else f.settled=false;
-    if(Math.abs(f.vy)<18 && Math.abs(f.vx)<8) f.settled=true;
+    if (Math.abs(f.vy)<18 && Math.abs(f.vx)<8) f.settled=true;
   }
   resolveCollisions();
-  for(const f of fruits){
+  for (const f of fruits){
     f.x=Math.max(WALL+f.radius, Math.min(WIDTH-WALL-f.radius, f.x));
     f.y=Math.min(HEIGHT-WALL-f.radius, f.y);
   }
   mergeFruits();
-  if(!canDrop && !gameOver){
-    const newest = fruits[fruits.length-1];
-    if(!newest || (newest.dropTimer>0.3 && newest.settled) || newest.dropTimer>1.1){
+  if (!canDrop && !gameOver){
+    const newest=fruits[fruits.length-1];
+    if (!newest || (newest.dropTimer>0.3 && newest.settled) || newest.dropTimer>1.1){
       canDrop=true;
       fruitStatus.textContent='Aim and click or tap to drop another fruit.';
     }
   }
-  if(fruits.some(f=>f.y-f.radius<20) && fruits.length>7){
-    gameOver=true; canDrop=false;
+  if (fruits.some(f=>f.y-f.radius<20) && fruits.length>7){
+    gameOver=true;
+    canDrop=false;
     fruitStatus.textContent='Game over! Press New game to play again.';
   }
 }
@@ -393,21 +478,25 @@ function drawFruit(f){
   ctx.save();
   ctx.translate(f.x,f.y);
   ctx.rotate(f.angle);
-  ctx.beginPath(); ctx.arc(0,0,f.radius,0,Math.PI*2);
+  ctx.beginPath();
+  ctx.arc(0,0,f.radius,0,Math.PI*2);
   ctx.fillStyle=fruitTypes[f.type].color;
   ctx.fill();
-  ctx.lineWidth=2; ctx.strokeStyle='#fff';
+  ctx.lineWidth=2;
+  ctx.strokeStyle='#fff';
   ctx.stroke();
   ctx.font=`${f.radius*1.45}px system-ui, sans-serif`;
-  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
   ctx.fillText(fruitTypes[f.type].emoji,0,1);
   ctx.restore();
 }
 function drawGame(){
   ctx.clearRect(0,0,WIDTH,HEIGHT);
   const bg=getComputedStyle(document.body).getPropertyValue('--canvas-bg').trim()||'#f5f2ff';
-  ctx.fillStyle=bg; ctx.fillRect(0,0,WIDTH,HEIGHT);
-  if(canDrop && !gameOver){
+  ctx.fillStyle=bg;
+  ctx.fillRect(0,0,WIDTH,HEIGHT);
+  if (canDrop && !gameOver){
     const r=fruitTypes[nextType].radius;
     const x=Math.max(WALL+r, Math.min(WIDTH-WALL-r, aimX));
     ctx.save();
@@ -415,26 +504,28 @@ function drawGame(){
     ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--canvas-border').trim();
     ctx.beginPath(); ctx.moveTo(x,25); ctx.lineTo(x,HEIGHT-WALL); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.globalAlpha=.65;
+    ctx.globalAlpha=0.65;
     ctx.font=`${r*1.45}px system-ui, sans-serif`;
-    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
     ctx.fillText(fruitTypes[nextType].emoji,x,48);
     ctx.restore();
   }
   fruits.forEach(drawFruit);
-  if(gameOver){
+  if (gameOver){
     ctx.fillStyle='#20243acc';
     ctx.fillRect(0,0,WIDTH,HEIGHT);
     ctx.fillStyle='#fff';
     ctx.font='bold 28px system-ui, sans-serif';
-    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
     ctx.fillText('Game Over',WIDTH/2,HEIGHT/2);
   }
 }
 function animate(time){
-  const dt=lastFrameTime?Math.min((time-lastFrameTime)/1000,.032):1/60;
+  const dt=lastFrameTime?Math.min((time-lastFrameTime)/1000,0.032):1/60;
   lastFrameTime=time;
-  if(!gameOver){
+  if (!gameOver){
     for(let i=0;i<2;i++) updatePhysics(dt/2);
   }
   drawGame();
