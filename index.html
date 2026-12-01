@@ -41,19 +41,6 @@
     @media(max-width:850px){.layout{grid-template-columns:1fr}aside{grid-row:2}footer{grid-column:1}}
     @media(max-width:520px){body{padding:12px}main,aside,footer{padding:20px}}
     #global-counter{position:fixed;top:12px;right:12px;background:rgba(0,0,0,0.6);color:#fff;padding:6px 10px;border-radius:8px;font-size:0.9rem;z-index:1000}
-    /* Music button styling */
-    #music-toggle{
-      display:inline-flex;
-      align-items:center;
-      padding:8px 12px;
-      background:#f1f3f4;
-      border:1px solid #dadce0;
-      border-radius:4px;
-      cursor:pointer;
-      user-select:none;
-    }
-    #music-toggle:hover{background:#e8eaed;}
-    #music-toggle .icon{margin-right:6px;}
   </style>
 </head>
 <body data-theme="light">
@@ -110,12 +97,6 @@
       <div id="wifi-result" aria-live="polite"></div>
       <img id="jeff" src="assets/jeff.png" alt="Jeff">
     </section>
-
-    <!-- ==== Music Controls (single track, button‑controlled) ==== -->
-    <section>
-      <h2>Background Music</h2>
-      <button id="music-toggle" type="button"><span class="icon">▶︎</span><span class="label">Start music</span></button>
-    </section>
   </main>
 
   <aside>
@@ -142,9 +123,6 @@
   </footer>
 </div>
 
-<!-- Background music element (muted, autoplay, looping) -->
-<audio id="bgMusic" src="assets/track1.mp3" loop autoplay muted></audio>
-
 <script>
 /* ==== Persistent total counter ==== */
 let totalBotsSent = Number(localStorage.getItem('totalBotsSent')) || 0;
@@ -153,10 +131,24 @@ function refreshGlobalCounter() {
 }
 refreshGlobalCounter();
 
-/* ==== Theme selector ==== */
-document.getElementById('theme-select').addEventListener('change', e => {
-  document.body.dataset.theme = e.target.value;
-});
+/* ==== Theme selector with persistence ==== */
+const themeSelect = document.getElementById('theme-select');
+const availableThemes = ['light', 'dark', 'pastel'];
+const defaultTheme = 'light';
+
+// load saved theme (or fall back)
+const savedTheme = localStorage.getItem('selectedTheme');
+const initialTheme = availableThemes.includes(savedTheme) ? savedTheme : defaultTheme;
+document.body.dataset.theme = initialTheme;
+themeSelect.value = initialTheme;
+
+// apply a theme and store it
+function setTheme(theme) {
+  if (!availableThemes.includes(theme)) return;
+  document.body.dataset.theme = theme;
+  localStorage.setItem('selectedTheme', theme);
+}
+themeSelect.addEventListener('change', e => setTheme(e.target.value));
 
 /* ==== Mode toggle ==== */
 const modeSelect = document.getElementById('mode-select');
@@ -541,26 +533,6 @@ function animate(time){
 }
 resetFruitGame();
 requestAnimationFrame(animate);
-
-/* ==== Music handling (single track, button‑controlled) ==== */
-const music = document.getElementById('bgMusic');
-const toggleBtn = document.getElementById('music-toggle');
-
-function updateMusicButton() {
-  toggleBtn.textContent = music.paused ? 'Start music' : 'Pause music';
-}
-toggleBtn.addEventListener('click', async () => {
-  if (music.paused) {
-    music.muted = false;               // unmute on first user interaction
-    try { await music.play(); } catch(e) { console.error(e); }
-  } else {
-    music.pause();
-  }
-  updateMusicButton();
-});
-music.addEventListener('play',  updateMusicButton);
-music.addEventListener('pause', updateMusicButton);
-updateMusicButton();   // initialise button label
 </script>
 </body>
 </html>
